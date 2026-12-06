@@ -10,11 +10,8 @@ mkdir -p "$OUT"
 rm -rf "$STAGE"
 mkdir -p "$STAGE/build/bin" "$STAGE/plugins" "$STAGE/docs"
 
-for exe in "$ROOT"/build/bin/*.exe; do
-    case "$(basename "$exe")" in
-        plugin-host.exe) continue ;;
-    esac
-    cp -f "$exe" "$STAGE/build/bin/"
+for tool in AcetyleneC acetylene-cc acetylene-ld acetylene-sis acetylene-makekeys acetylene-cxx acetylene-pe acetylene-mcp-stdio; do
+    cp "$ROOT/build/bin/$tool.exe" "$STAGE/build/bin/"
 done
 
 for p in autocomplete imageviewer jsonlint mcp; do
@@ -24,8 +21,17 @@ done
 
 cp -f "$ROOT/LICENSE" "$ROOT/README.md" "$ROOT/THIRD_PARTY.md" "$STAGE/"
 cp -f "$ROOT"/docs/*.md "$STAGE/docs/"
-cp -r "$ROOT/examples" "$STAGE/examples"
-cp -r "$ROOT/sdk" "$STAGE/sdk"
+mkdir -p "$STAGE/examples" "$STAGE/sdk/targets"
+(cd "$ROOT/examples" && tar --exclude=build --exclude='*.key' --exclude='*.cer' -cf - .) | (cd "$STAGE/examples" && tar -xf -)
+cp -r "$ROOT/sdk/include" "$ROOT/sdk/runtime" "$STAGE/sdk/"
+for target in s60v30 s60v31 s60v32 s60v5; do
+    dest="$STAGE/sdk/targets/$target"
+    mkdir -p "$dest"
+    cp -r "$ROOT/sdk/targets/$target/imports" "$ROOT/sdk/targets/$target/include" "$ROOT/sdk/targets/$target/target.ini" "$dest/"
+done
+for target in s60v1 s60v2 s80 uiq21; do
+    cp -r "$ROOT/sdk/targets/$target" "$STAGE/sdk/targets/"
+done
 
 ZIP="AcetyleneC-$TAG-win32.zip"
 rm -f "$OUT/$ZIP"

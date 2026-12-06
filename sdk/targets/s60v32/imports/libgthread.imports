@@ -1,0 +1,3 @@
+libgthread{00020067}[10281f3a].dll
+1 F g_thread_init
+2 F g_thread_init_with_errorcheck_mutexes

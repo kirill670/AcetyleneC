@@ -1,0 +1,11 @@
+remcontypes{000a0000}[101f9067].dll
+1 F _ZN14TRemConAddress4AddrEv
+2 F _ZN14TRemConAddress9BearerUidEv
+3 F _ZN14TRemConAddressC1Ev
+4 F _ZN14TRemConAddressC2Ev
+5 F _ZN14TRemConAddressD1Ev
+6 F _ZN14TRemConAddressD2Ev
+7 F _ZNK14TRemConAddress4AddrEv
+8 F _ZNK14TRemConAddress6IsNullEv
+9 F _ZNK14TRemConAddress9BearerUidEv
+10 F _ZNK14TRemConAddresseqERKS_

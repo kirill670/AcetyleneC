@@ -1,0 +1,9 @@
+liblogger{00010000}[104f98fd].dll
+1 F LibHexDumpMessagePartTracer
+2 F LibLineExecTracer
+3 F LibMessageTracer
+4 F LibTracer
+5 F LibTracerHexDump
+6 F LibTracerHexDumpMarkerList
+7 F LibTracerMarkerList
+8 F LibTracerPartialHexDump

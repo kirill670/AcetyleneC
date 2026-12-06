@@ -1,0 +1,20 @@
+BassBoostEffect{000a0000}[10207a94].dll
+1 F _ZN10CBassBoost12DoEffectDataEv
+2 F _ZN10CBassBoost13SetEffectDataERK6TDesC8
+3 F _ZN10CBassBoost4NewLEP21CCustomCommandUtilityi
+4 F _ZN10CBassBoost4NewLER12CMMFDevSoundi
+5 F _ZN10CBassBoost4NewLER16MCustomInterfacei
+6 F _ZN10CBassBoost4NewLER20CMdaAudioInputStreami
+7 F _ZN10CBassBoost4NewLER20CMdaAudioToneUtilityi
+8 F _ZN10CBassBoost4NewLER21CMdaAudioOutputStreami
+9 F _ZN10CBassBoost4NewLER22CMdaAudioPlayerUtilityi
+10 F _ZN10CBassBoost4NewLER23CMdaAudioConvertUtilityi
+11 F _ZN10CBassBoost4NewLER24CMdaAudioRecorderUtilityii
+12 F _ZN10CBassBoostC2Ev
+13 F _ZN10CBassBoostD0Ev
+14 F _ZN10CBassBoostD1Ev
+15 F _ZN10CBassBoostD2Ev
+16 F _ZNK10CBassBoost3UidEv
+17 F _ZTI10CBassBoost
+18 F _ZTV10CBassBoost
+19 F _ZN10CBassBoost4NewLER18CMidiClientUtilityi

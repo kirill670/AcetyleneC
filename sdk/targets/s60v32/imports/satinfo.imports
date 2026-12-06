@@ -1,0 +1,22 @@
+satinfo{000a0000}[101f85a1].dll
+1 F _ZN16CSatelliteInfoUI22HandleForegroundEventLEi
+2 F _ZN16CSatelliteInfoUI4NewLEv
+3 F _ZN16CSatelliteInfoUI9ExecuteLDERK7TDesC16
+4 F _ZN16CSatelliteInfoUID0Ev
+5 F _ZN16CSatelliteInfoUID1Ev
+6 F _ZN16CSatelliteInfoUID2Ev
+7 F "_._.absent_export_7"
+8 F "_._.absent_export_8"
+9 F "_._.absent_export_9"
+10 F _ZTI16CSatelliteInfoUI
+11 F "_._.absent_export_11"
+12 F "_._.absent_export_12"
+13 F "_._.absent_export_13"
+14 F "_._.absent_export_14"
+15 F "_._.absent_export_15"
+16 F "_._.absent_export_16"
+17 F _ZTV16CSatelliteInfoUI
+18 F "_._.absent_export_18"
+19 F "_._.absent_export_19"
+20 F "_._.absent_export_20"
+21 F _ZN16CSatelliteInfoUI13SetLaunchViewENS_14TSatelliteViewE

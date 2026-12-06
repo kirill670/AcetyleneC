@@ -1,0 +1,10 @@
+btcmtm{000a0000}[10009ed3].dll
+1 F _ZN12CBtClientMtm4NewLER17CRegisteredMtmDllR11CMsvSession
+2 F _ZN9CBtHeader4NewLEv
+3 F _ZN9CBtHeader8SetAddrLERK6TDesC8
+4 F _ZNK9CBtHeader14BtProtocolInfoEv
+5 F _ZNK9CBtHeader4AddrEv
+6 D _ZTI9CBtHeader
+7 D _ZTV9CBtHeader
+8 D _ZTI12CBtClientMtm
+9 D _ZTV12CBtClientMtm

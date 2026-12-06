@@ -1,0 +1,16 @@
+smts{000a0000}[10003c79].dll
+1 F _ZN11CSmtpSrvMtm4NewLER17CRegisteredMtmDllP15CMsvServerEntry
+2 D _ZTI11CImSmtpFile
+3 D _ZTI11CSmtpSrvMtm
+4 D _ZTI14CImSmtpSession
+5 D _ZTI16CMsgImOutboxSend
+6 D _ZTI29CSmtpAuthLoginMechanismHelper
+7 D _ZTI29CSmtpAuthPlainMechanismHelper
+8 D _ZTI31CSmtpAuthCramMd5MechanismHelper
+9 D _ZTV11CImSmtpFile
+10 D _ZTV11CSmtpSrvMtm
+11 D _ZTV14CImSmtpSession
+12 D _ZTV16CMsgImOutboxSend
+13 D _ZTV29CSmtpAuthLoginMechanismHelper
+14 D _ZTV29CSmtpAuthPlainMechanismHelper
+15 D _ZTV31CSmtpAuthCramMd5MechanismHelper

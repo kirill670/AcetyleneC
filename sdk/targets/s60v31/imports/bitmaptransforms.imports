@@ -1,0 +1,27 @@
+BitmapTransforms{000a0000}[101f45ec].dll
+1 F _ZN13CBitmapScaler13CustomCommandE4TUidPv
+2 F _ZN13CBitmapScaler4NewLEv
+3 F _ZN13CBitmapScaler5ScaleEP14TRequestStatusR10CFbsBitmapRK5TSizei
+4 F _ZN13CBitmapScaler5ScaleEP14TRequestStatusR10CFbsBitmapS3_i
+5 F _ZN13CBitmapScaler6CancelEv
+6 F _ZN13CBitmapScalerD0Ev
+7 F _ZN13CBitmapScalerD1Ev
+8 F _ZN13CBitmapScalerD2Ev
+9 F _ZN14CBitmapRotator4NewLEv
+10 F _ZN14CBitmapRotator6CancelEv
+11 F _ZN14CBitmapRotator6RotateEP14TRequestStatusR10CFbsBitmapNS_14TRotationAngleE
+12 F _ZN14CBitmapRotator6RotateEP14TRequestStatusR10CFbsBitmapS3_NS_14TRotationAngleE
+13 F _ZN14CBitmapRotatorD0Ev
+14 F _ZN14CBitmapRotatorD1Ev
+15 F _ZN14CBitmapRotatorD2Ev
+16 F _ZN16CBitmapConverter4NewLEv
+17 F _ZN16CBitmapConverter6CancelEv
+18 F _ZN16CBitmapConverter7ConvertEP14TRequestStatusR10CFbsBitmapS3_
+19 F _ZN16CBitmapConverterD0Ev
+20 F _ZN16CBitmapConverterD1Ev
+21 F _ZN16CBitmapConverterD2Ev
+22 F _ZTI13CBitmapScaler
+23 F _ZTI14CBitmapRotator
+24 F _ZTV13CBitmapScaler
+25 F _ZTV14CBitmapRotator
+26 F _ZN14CBitmapRotator13CustomCommandE4TUidPv

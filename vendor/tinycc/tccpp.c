@@ -2143,7 +2143,7 @@ static void parse_escape_string(CString *outstr, const uint8_t *buf, int is_long
         if (!is_long)
             cstr_ccat(outstr, c);
         else {
-#ifdef TCC_TARGET_PE
+#if defined(TCC_TARGET_PE) || defined(TCC_TARGET_SYMBIAN)
             /* store as UTF-16 */
             if (c < 0x10000) {
                 cstr_wccat(outstr, c);
@@ -3543,7 +3543,9 @@ ST_INLN void unget_tok(int last_tok)
 /* init preprocessor */
 
 static const char * const target_os_defs =
-#ifdef TCC_TARGET_PE
+#ifdef TCC_TARGET_SYMBIAN
+    "__SYMBIAN32__\0__EPOC32__\0__ACETYLENE__\0"
+#elif defined(TCC_TARGET_PE)
     "_WIN32\0"
 # if PTR_SIZE == 8
     "_WIN64\0"

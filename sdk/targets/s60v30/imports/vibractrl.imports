@@ -1,0 +1,12 @@
+vibractrl{000a0000}[101fb429].dll
+1 F _ZN12VibraFactory4NewLEP21MVibraControlObserver
+2 F _ZN12VibraFactory4NewLEv
+3 F _ZN12VibraFactory5NewLCEP21MVibraControlObserver
+4 F _ZN17CVibraControlImpl10StopVibraLEv
+5 F _ZN17CVibraControlImpl11StartVibraLEt
+6 F _ZN17CVibraControlImpl11StartVibraLEti
+7 F _ZNK17CVibraControlImpl13VibraSettingsEv
+8 D _ZTI13CVibraControl
+9 D _ZTI17CVibraControlImpl
+10 D _ZTV13CVibraControl
+11 D _ZTV17CVibraControlImpl

@@ -1,7 +1,7 @@
 /*
  *  ARMv4 code generator for TCC
  *
- *  Copyright (c) 2003 Daniel Glöckner
+ *  Copyright (c) 2003 Daniel GlР“В¶ckner
  *  Copyright (c) 2012 Thomas Preud'homme
  *
  *  Based on i386-gen.c by Fabrice Bellard
@@ -837,9 +837,13 @@ static void gcall_or_jmp(int is_jmp)
     vtop->r &= ~VT_MUSTBOUND;
 #endif
     r = gv(RC_INT);
+#ifdef TCC_TARGET_SYMBIAN
+    o((is_jmp ? 0xe12fff10 : 0xe12fff30) | intr(r));
+#else
     if(!is_jmp)
       o(0xE1A0E00F);       // mov lr,pc
     o(0xE1A0F000|intr(r)); // mov pc,r
+#endif
   }
 }
 
@@ -1601,6 +1605,9 @@ ST_FUNC int gjmp_append(int n, int t)
   return t;
 }
 
+#ifdef TCC_TARGET_SYMBIAN
+#include "../../src/cc/arm-integer.inc"
+#else
 /* generate an integer binary operation */
 void gen_opi(int op)
 {
@@ -1783,6 +1790,8 @@ done:
       tcc_error("gen_opi %i unimplemented!",op);
   }
 }
+
+#endif
 
 #ifdef TCC_ARM_VFP
 static int is_zero(int i)

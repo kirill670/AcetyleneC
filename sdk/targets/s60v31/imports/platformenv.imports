@@ -1,0 +1,18 @@
+PlatformEnv{000a0000}[101f857f].dll
+1 F _ZN8PathInfo10ImagesPathEv
+2 F _ZN8PathInfo10OthersPathEv
+3 F _ZN8PathInfo10SoundsPathEv
+4 F _ZN8PathInfo10VideosPathEv
+5 F _ZN8PathInfo11RomRootPathEv
+6 F _ZN8PathInfo12InstallsPathEv
+7 F _ZN8PathInfo12PicturesPathEv
+8 F _ZN8PathInfo15GmsPicturesPathEv
+9 F _ZN8PathInfo16SimpleSoundsPathEv
+10 F _ZN8PathInfo17DigitalSoundsPathEv
+11 F _ZN8PathInfo17PresenceLogosPathEv
+12 F _ZN8PathInfo18MemoryCardRootPathEv
+13 F _ZN8PathInfo19ImagesThumbnailPathEv
+14 F _ZN8PathInfo19PhoneMemoryRootPathEv
+15 F _ZN8PathInfo22MemoryCardContactsPathEv
+16 F _ZN8PathInfo23MmsBackgroundImagesPathEv
+17 F _ZN8PathInfo9GamesPathEv

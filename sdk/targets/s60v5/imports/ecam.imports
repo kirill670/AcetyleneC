@@ -1,0 +1,26 @@
+ecam{000a0000}[101fb4c3].dll
+1 F _ZN7CCamera13NewDuplicateLER15MCameraObserveri
+2 F _ZN7CCamera16CamerasAvailableEv
+3 F _ZN7CCamera4NewLER15MCameraObserveri
+4 F _ZN10TECAMEventC1E4TUidi
+5 F _ZN10TECAMEventC1Ev
+6 F _ZN10TECAMEventC2E4TUidi
+7 F _ZN10TECAMEventC2Ev
+8 F _ZN7CCamera13NewDuplicateLER16MCameraObserver2i
+9 F _ZN7CCamera4NewLER16MCameraObserver2ii
+10 F _ZN11TECAMEvent225IsEventEncapsulationValidERK10TECAMEvent
+11 F _ZN11TECAMEvent2C1E4TUidii
+12 F _ZN11TECAMEvent2C2E4TUidii
+13 F _ZN7CCamera13CameraVersionEv
+14 F "_._.absent_export_14"
+15 F _ZN7CCamera14NewDuplicate2LER16MCameraObserver2i
+16 F "_._.absent_export_16"
+17 F _ZN7CCamera5New2LER16MCameraObserver2ii
+18 F _ZNK11TECAMEvent214EventClassUsedEv
+19 F _ZN13TReservedInfo21SubscribeReserveInfoLER16MReserveObserveriRP18CCameraStatusWatch
+20 F _ZN18CCameraStatusWatchD0Ev
+21 F _ZN18CCameraStatusWatchD1Ev
+22 F _ZN18CCameraStatusWatchD2Ev
+23 F _ZTI18CCameraStatusWatch
+24 F _ZTV18CCameraStatusWatch
+25 F _ZN7CCameraC2Ev

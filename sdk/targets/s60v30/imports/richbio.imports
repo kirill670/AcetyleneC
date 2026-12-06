@@ -1,0 +1,18 @@
+richBio{000a0000}[101f4cfa].dll
+1 F _ZN8CRichBio10ConstructLEPK11CCoeControl
+2 F _ZN8CRichBio13VirtualHeightEv
+3 F _ZN8CRichBio14SetAndGetSizeLER5TSize
+4 F _ZN8CRichBio15CurrentLineRectEv
+5 F _ZN8CRichBio17VirtualVisibleTopEv
+6 F _ZN8CRichBio4NewLEPK11CCoeControl12TRichBioMode
+7 F _ZN8CRichBio5ResetEv
+8 F _ZN8CRichBio6EditorEv
+9 F _ZN8CRichBio8AddItemLERK7TDesC16S2_
+10 F _ZN8CRichBioC1E12TRichBioMode
+11 F _ZN8CRichBioC2E12TRichBioMode
+12 F _ZNK8CRichBio16IsCursorLocationE18TMsgCursorLocation
+13 F _ZNK8CRichBio16IsEditorBaseModeEv
+14 D _ZTI8CRichBio
+15 D _ZTIN8CRichBio18CEdwinSizeObserverE
+16 D _ZTV8CRichBio
+17 D _ZTVN8CRichBio18CEdwinSizeObserverE

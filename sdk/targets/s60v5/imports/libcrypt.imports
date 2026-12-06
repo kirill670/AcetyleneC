@@ -1,0 +1,4 @@
+libcrypt{00010000}[10281f2d].dll
+1 F crypt
+2 F encrypt
+3 F setkey

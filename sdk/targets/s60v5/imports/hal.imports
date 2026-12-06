@@ -1,0 +1,7 @@
+hal{000a0000}[100039e8].dll
+1 F _ZN3HAL3GetEN7HALData10TAttributeERi
+2 F _ZN3HAL3SetEN7HALData10TAttributeEi
+3 F _ZN3HAL6GetAllERiRPNS_6SEntryE
+4 F _ZN3HAL3GetEiN7HALData10TAttributeERi
+5 F _ZN3HAL3SetEiN7HALData10TAttributeEi
+6 D _ZN11HalInternal12InitialValueE

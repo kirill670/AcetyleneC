@@ -190,7 +190,7 @@ void der_bits(Der *d, const u8 *p, size_t n, int unused)
 
 static void mk_alg_sha1(Der *d)
 {
-    static const u8 oid_sha1[] = {0x06, 0x05, 0x2b, 0x0e, 0x03, 0x02, 0x1a};
+    static const u8 oid_sha1[] = {0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x05};
     static const u8 nullp[] = {0x05, 0x00};
     Buf b;
     buf_init(&b);
@@ -214,56 +214,24 @@ static void mk_alg_rsa(Der *d)
     buf_free(&b);
 }
 
+static void name_attribute(Der *name, const char *oid, const char *value)
+{
+    Der attribute = {0}, sequence = {0};
+    der_oid(&attribute, oid);
+    der_utf8(&attribute, value);
+    der_tlv(&sequence, 0x30, attribute.data, attribute.len);
+    der_tlv(name, 0x31, sequence.data, sequence.len);
+    der_free(&sequence);
+    der_free(&attribute);
+}
+
 static void mk_name(Der *d, const char *cn, const char *org)
 {
-    Der inner, atv;
-    Der seq;
-    der_init(&inner);
-    der_init(&atv);
-    der_init(&seq);
-    der_init(&inner);
-    {
-        Der o, v;
-        der_init(&o);
-        der_init(&v);
-        der_oid(&o, "2.5.4.3");
-        der_printable(&v, cn);
-        {
-            Der a;
-            der_init(&a);
-            der_raw(&a, o.data, o.len);
-            der_raw(&a, v.data, v.len);
-            der_tlv(&atv, 0x30, a.data, a.len);
-            der_free(&a);
-        }
-        der_free(&o);
-        der_free(&v);
-        der_init(&o);
-        der_init(&v);
-        der_oid(&o, "2.5.4.10");
-        der_printable(&v, org);
-        {
-            Der a;
-            der_init(&a);
-            der_raw(&a, o.data, o.len);
-            der_raw(&a, v.data, v.len);
-            der_tlv(&seq, 0x31, a.data, a.len);
-            der_free(&a);
-        }
-        der_free(&o);
-        der_free(&v);
-    }
-    {
-        Der both;
-        der_init(&both);
-        der_raw(&both, atv.data, atv.len);
-        der_raw(&both, seq.data, seq.len);
-        der_tlv(d, 0x30, both.data, both.len);
-        der_free(&both);
-    }
-    der_free(&inner);
-    der_free(&atv);
-    der_free(&seq);
+    Der name = {0};
+    name_attribute(&name, "2.5.4.3", cn);
+    name_attribute(&name, "2.5.4.10", org);
+    der_tlv(d, 0x30, name.data, name.len);
+    der_free(&name);
 }
 
 static void tbs_bytes(Der *out, const RsaKey *key, const char *cn, const char *org, int serial)
@@ -341,19 +309,16 @@ static void tbs_bytes(Der *out, const RsaKey *key, const char *cn, const char *o
     {
         static const u8 oid_bc[] = {0x06, 0x03, 0x55, 0x1d, 0x13};
         static const u8 oid_ku[] = {0x06, 0x03, 0x55, 0x1d, 0x0f};
-        Der e1, e2, crit, v1, v2, bcval, kuseq, exts, ku;
+        Der e1, e2, crit, v1, v2, exts, ku;
         der_init(&e1);
         der_init(&e2);
         der_init(&crit);
         der_init(&v1);
         der_init(&v2);
-        der_init(&bcval);
-        der_init(&kuseq);
         der_init(&exts);
         der_init(&ku);
         der_tlv(&crit, 0x01, (const u8[]){0xff}, 1);
-        der_tlv(&bcval, 0x04, (const u8[]){0x30, 0x03, 0x01, 0x01, 0xff}, 5);
-        der_tlv(&v1, 0x04, bcval.data, bcval.len);
+        der_tlv(&v1, 0x04, (const u8[]){0x30, 0x00}, 2);
         {
             Der a;
             der_init(&a);
@@ -363,7 +328,7 @@ static void tbs_bytes(Der *out, const RsaKey *key, const char *cn, const char *o
             der_tlv(&e1, 0x30, a.data, a.len);
             der_free(&a);
         }
-        der_tlv(&ku, 0x03, (const u8[]){0x01, 0x06}, 2);
+        der_tlv(&ku, 0x03, (const u8[]){0x07, 0x80}, 2);
         der_tlv(&v2, 0x04, ku.data, ku.len);
         {
             Der a;
@@ -387,8 +352,6 @@ static void tbs_bytes(Der *out, const RsaKey *key, const char *cn, const char *o
         der_free(&crit);
         der_free(&v1);
         der_free(&v2);
-        der_free(&bcval);
-        der_free(&kuseq);
         der_free(&exts);
         der_free(&ku);
     }

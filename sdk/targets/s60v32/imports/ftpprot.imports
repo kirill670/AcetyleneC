@@ -1,0 +1,5 @@
+ftpprot{000a0000}[10003d5d].dll
+1 F _ZN12CFtpProtocol10GetVersionEv
+2 F _ZN12CFtpProtocol4NewLEP20MFtpProtocolNotifier
+3 F _ZTI12CFtpProtocol
+4 F _ZTV12CFtpProtocol

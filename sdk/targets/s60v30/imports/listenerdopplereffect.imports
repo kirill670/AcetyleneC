@@ -1,0 +1,17 @@
+ListenerDopplerEffect{000a0000}[10207b16].dll
+1 F _ZN16CListenerDoppler4NewLEP21CCustomCommandUtility
+2 F _ZN16CListenerDoppler4NewLER12CMMFDevSound
+3 F _ZN16CListenerDoppler4NewLER16MCustomInterface
+4 F _ZN16CListenerDoppler4NewLER20CMdaAudioInputStream
+5 F _ZN16CListenerDoppler4NewLER20CMdaAudioToneUtility
+6 F _ZN16CListenerDoppler4NewLER21CMdaAudioOutputStream
+7 F _ZN16CListenerDoppler4NewLER22CMdaAudioPlayerUtility
+8 F _ZN16CListenerDoppler4NewLER23CMdaAudioConvertUtility
+9 F _ZN16CListenerDoppler4NewLER24CMdaAudioRecorderUtilityi
+10 F _ZN16CListenerDopplerC2Ev
+11 F _ZN16CListenerDopplerD0Ev
+12 F _ZN16CListenerDopplerD1Ev
+13 F _ZN16CListenerDopplerD2Ev
+14 F _ZNK16CListenerDoppler3UidEv
+15 D _ZTI16CListenerDoppler
+16 D _ZTV16CListenerDoppler

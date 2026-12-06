@@ -1,0 +1,13 @@
+OrientationBase{000a0000}[10207aa7].dll
+1 F _ZN12COrientation11OrientationERlS0_S0_
+2 F _ZN12COrientation12DoEffectDataEv
+3 F _ZN12COrientation13SetEffectDataERK6TDesC8
+4 F _ZN12COrientation15SetOrientationLElll
+5 F _ZN12COrientation18OrientationVectorsERlS0_S0_S0_S0_S0_
+6 F _ZN12COrientation22SetOrientationVectorsLEllllll
+7 F _ZN12COrientationC2Ev
+8 F _ZN12COrientationD0Ev
+9 F _ZN12COrientationD1Ev
+10 F _ZN12COrientationD2Ev
+11 D _ZTI12COrientation
+12 D _ZTV12COrientation

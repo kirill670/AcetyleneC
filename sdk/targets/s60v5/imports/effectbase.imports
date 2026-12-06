@@ -1,0 +1,15 @@
+EffectBase{000a0000}[101fafdd].dll
+1 F _ZN12CAudioEffect17RegisterObserverLER20MAudioEffectObserver
+2 F _ZN12CAudioEffect18UnRegisterObserverER20MAudioEffectObserver
+3 F _ZN12CAudioEffect7EnableLEv
+4 F _ZN12CAudioEffect8DisableLEv
+5 F _ZN12CAudioEffect8EnforceLEi
+6 F _ZN12CAudioEffectC2Ev
+7 F _ZN12CAudioEffectD0Ev
+8 F _ZN12CAudioEffectD1Ev
+9 F _ZN12CAudioEffectD2Ev
+10 F _ZNK12CAudioEffect10IsEnforcedEv
+11 F _ZNK12CAudioEffect16HaveUpdateRightsEv
+12 F _ZNK12CAudioEffect9IsEnabledEv
+13 F _ZTI12CAudioEffect
+14 F _ZTV12CAudioEffect

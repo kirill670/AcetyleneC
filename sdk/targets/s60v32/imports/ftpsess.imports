@@ -1,0 +1,5 @@
+ftpsess{000a0000}[10003d5e].dll
+1 F _ZN11CFTPSession10GetVersionEv
+2 F _ZN11CFTPSession4NewLEP19MFtpSessionNotifier
+3 F _ZTI11CFTPSession
+4 F _ZTV11CFTPSession

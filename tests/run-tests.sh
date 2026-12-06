@@ -7,12 +7,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN="$ROOT/build/bin"
 TARGET=${ACETYLENE_TEST_TARGET:-s60v5}
 SDK="$ROOT/sdk/targets/$TARGET"
-WORK="$ROOT/.cache/tests"
+mkdir -p "$ROOT/.cache/tests"
+WORK=$(mktemp -d "$ROOT/.cache/tests/run-XXXXXX") || exit 1
 PASS=0
 FAIL=0
-
-mkdir -p "$WORK"
-rm -f "$WORK"/*.o "$WORK"/*.elf "$WORK"/*.e32 "$WORK"/*.sis* "$WORK"/*.cer "$WORK"/*.key "$WORK"/*.c "$WORK"/*.cpp 2>/dev/null
 
 ok() {
     PASS=$((PASS + 1))
@@ -52,7 +50,7 @@ sys.exit(0 if len(d)>0x9c and d[0x10:0x14]==b'EPOC' else 1)" "$1"
 }
 
 echo '== toolchain binaries =='
-for t in AcetyleneC acetylene-cc acetylene-ld acetylene-cxx acetylene-e32fix acetylene-makekeys acetylene-sis; do
+for t in AcetyleneC acetylene-cc acetylene-ld acetylene-cxx acetylene-pe acetylene-makekeys acetylene-sis; do
     if [ -f "$BIN/$t.exe" ]; then
         pe32 "$BIN/$t.exe" && ok "$t.exe exists and is 32-bit PE" || bad "$t.exe is not 32-bit PE"
     else
@@ -75,78 +73,22 @@ EOF
 check "compile hello.c to ARM object" $? "$(cat "$WORK/cc.log")"
 elf_arm "$WORK/hello.o" && ok "object is ELF32 for EM_ARM" || bad "object machine mismatch"
 
-echo '== linker =='
-"$BIN/acetylene-ld.exe" -o "$WORK/hello.elf" -L "$SDK/lib" "$WORK/hello.o" \
-    -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/ld.log"
-check "link hello.o against SDK import libraries" $? "$(cat "$WORK/ld.log")"
-elf_arm "$WORK/hello.elf" && ok "linked image is ELF32 ARM" || bad "linked image malformed"
-python - "$WORK/hello.elf" <<'EOF'
-import struct, sys
-d = open(sys.argv[1], 'rb').read()
-shoff, = struct.unpack_from('<I', d, 32)
-es, n, si = struct.unpack_from('<HHH', d, 46)
-names = []
-st = struct.unpack_from('<10I', d, shoff + si * es)[4]
-for i in range(n):
-    o = struct.unpack_from('<I', d, shoff + i * es)[0]
-    e = d.index(b'\0', st + o)
-    names.append(d[st + o:e].decode())
-need = ['.text', '.symtab', '.directive']
-missing = [x for x in need if x not in names]
-sys.exit(0 if not missing else 1)
-EOF
-check "linked image keeps .text/.symtab/.directive" $?
-
-echo '== E32 post-link =='
-"$SDK/tools/elf2e32.exe" --elfinput="$WORK/hello.elf" --output="$WORK/hello.raw.e32" --targettype=EXE \
-    --uid1=0x1000007A --uid2=0x100039CE --uid3=0xE0000101 --sid=0xE0000101 \
-    --heap=65536 --stack=32768 --uncompressed >"$WORK/e32.log" 2>&1
-check "elf2e32 produces an image" $? "$(head -3 "$WORK/e32.log")"
-e32_ok "$WORK/hello.raw.e32" && ok "image carries the EPOC signature" || bad "no EPOC signature"
-"$BIN/acetylene-e32fix.exe" -elf "$WORK/hello.elf" -in "$WORK/hello.raw.e32" -out "$WORK/hello.e32" >"$WORK/fix.log" 2>&1
-check "e32fix adds the import table" $? "$(cat "$WORK/fix.log")"
-"$SDK/tools/elf2e32.exe" --e32input="$WORK/hello.e32" --dump=i >"$WORK/dump.log" 2>&1
-grep -q "imports from" "$WORK/dump.log" && ok "Symbian dumper reads the import record" || bad "dumper sees no imports"
-grep -q "estlib" "$WORK/dump.log" && ok "import names the ESTLIB DLL" || bad "wrong DLL in import record"
-
-python "$ROOT/tests/check-e32.py" "$WORK/hello.e32"
-check "import section walks record by record" $?
-
-grep -q "imports from" "$WORK/dump.log" && ok "Symbian dumper agrees on the record" || bad "dumper disagrees"
-
-echo '== multi-DLL imports =='
-cat > "$WORK/imp2.c" <<'EOF'
-#include <acetylene/e32c.h>
-#include <stdio.h>
-GLDEF_C TInt E32Main(void)
-{
-    void *tc = CTrapCleanup_New();
-    printf("tc ok");
-    return 0;
+echo '== native E32 linker =='
+"$BIN/acetylene-cc.exe" -nostdinc -c "$ROOT/sdk/runtime/startup.c" -o "$WORK/startup.o"
+check "compile the EKA2 entry point" $?
+link_exe() {
+    out=$1
+    shift
+    "$BIN/acetylene-ld.exe" --map -L "$SDK/imports" -o "$WORK/$out.elf" --e32 "$WORK/$out.e32" --uid3 0xe0000101 "$WORK/startup.o" "$@" -lestlib -leuser -ldrtaeabi
 }
-EOF
-"$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/imp2.c" -o "$WORK/imp2.o" 2>"$WORK/imp2_cc.log"
-"$BIN/acetylene-ld.exe" -o "$WORK/imp2.elf" -L "$SDK/lib" "$WORK/imp2.o"     -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/imp2_ld.log"
-check "app importing from two DLLs links" $? "$(cat "$WORK/imp2_ld.log")"
-"$SDK/tools/elf2e32.exe" --elfinput="$WORK/imp2.elf" --output="$WORK/imp2.raw.e32" --targettype=EXE     --uid1=0x1000007A --uid2=0x100039CE --uid3=0xE0000103 --sid=0xE0000103     --heap=65536 --stack=32768 --uncompressed >"$WORK/imp2_e32.log" 2>&1
-"$BIN/acetylene-e32fix.exe" -elf "$WORK/imp2.elf" -in "$WORK/imp2.raw.e32" -out "$WORK/imp2.e32" >"$WORK/imp2_fix.log" 2>&1
-check "import table written for multiple DLLs" $? "$(cat "$WORK/imp2_fix.log")"
-python "$ROOT/tests/check-e32.py" "$WORK/imp2.e32"
-check "multi-DLL records walk cleanly" $?
-python - "$WORK/imp2.e32" <<'EOF'
-import struct, sys
-d = open(sys.argv[1], 'rb').read()
-off = struct.unpack_from('<I', d, 0x6c)[0]
-n = 0
-while off + 4 <= len(d):
-    size, = struct.unpack_from('<I', d, off)
-    if size == 0:
-        break
-    n += 1
-    off += size
-sys.exit(0 if n >= 2 else 1)
-EOF
-check "at least two DLL records present" $?
+for target in s60v30 s60v31 s60v32 s60v5; do
+    SDK="$ROOT/sdk/targets/$target"
+    link_exe "hello_$target" "$WORK/hello.o" && python -I "$ROOT/tests/check-e32.py" "$WORK/hello_$target.e32" estlib euser drtaeabi
+    check "$target writes an E32 with resolved ordinals from all three DLLs" $?
+done
+SDK="$ROOT/sdk/targets/$TARGET"
+link_exe hello "$WORK/hello.o" && elf_arm "$WORK/hello.elf" && e32_ok "$WORK/hello.e32"
+check "link a runnable image and companion ELF" $?
 
 echo '== C++ subset =='
 cat > "$WORK/counter.cpp" <<'EOF'
@@ -187,8 +129,7 @@ grep -q "_ZN7Counter3GetEv" "$WORK/counter.c" && ok "Itanium mangling emitted (_
 grep -q "self->m_value" "$WORK/counter.c" && ok "member access rewritten to self->" || bad "member rewrite missing"
 "$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/counter.c" -o "$WORK/counter.o" 2>"$WORK/cxx_cc.log"
 check "translated C++ output compiles with TCC" $? "$(cat "$WORK/cxx_cc.log")"
-"$BIN/acetylene-ld.exe" -o "$WORK/counter.elf" -L "$SDK/lib" "$WORK/counter.o" \
-    -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/cxx_ld.log"
+link_exe counter "$WORK/counter.o" >"$WORK/cxx_ld.log" 2>&1
 check "C++ object links into ARM image" $? "$(cat "$WORK/cxx_ld.log")"
 
 cat > "$WORK/point.cpp" <<'EOF'
@@ -235,7 +176,7 @@ grep -q "free(p)" "$WORK/point.c" && ok "delete emits free()" || bad "delete not
 grep -q "self->m_x" "$WORK/point.c" && ok "this-> becomes self->" || bad "this-> not rewritten"
 "$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/point.c" -o "$WORK/point.o" 2>"$WORK/point_cc.log"
 check "translated new/delete code compiles" $? "$(cat "$WORK/point_cc.log")"
-"$BIN/acetylene-ld.exe" -o "$WORK/point.elf" -L "$SDK/lib" "$WORK/point.o"     -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/point_ld.log"
+link_exe point "$WORK/point.o" >"$WORK/point_ld.log" 2>&1
 check "new/delete object links" $? "$(cat "$WORK/point_ld.log")"
 
 echo '== DLL =='
@@ -251,15 +192,10 @@ TInt PluginValue(void)
 }
 EOF
 "$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/plugin.c" -o "$WORK/plugin.o" 2>"$WORK/dll_cc.log"
-"$BIN/acetylene-ld.exe" -o "$WORK/plugin.elf" -e E32Dll -L "$SDK/lib" "$WORK/plugin.o" \
-    -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/dll_ld.log"
-check "DLL links without the EXE CRT" $? "$(cat "$WORK/dll_ld.log")"
-"$SDK/tools/elf2e32.exe" --elfinput="$WORK/plugin.elf" --output="$WORK/plugin.e32" --targettype=DLL \
-    --uid1=0x10000079 --uid2=0x1000008D --uid3=0xE0000102 --sid=0xE0000102 --dlldata --uncompressed \
-    --defoutput="$WORK/plugin.def" --dso="$WORK/plugin.dso" --linkas="plugin{000a0000}[e0000102].dll" \
-    >"$WORK/dll_e32.log" 2>&1
-check "DLL image produced with def/dso" $? "$(head -3 "$WORK/dll_e32.log")"
-[ -s "$WORK/plugin.dso" ] && ok "import DSO emitted" || bad "no .dso produced"
+"$BIN/acetylene-ld.exe" --dll -o "$WORK/plugin.elf" --e32 "$WORK/plugin.e32" --def "$WORK/plugin.def" --dso "$WORK/plugin.dso" --linkas 'plugin{000a0000}[e0000102].dll' --uid3 0xe0000102 "$WORK/plugin.o" && python -I "$ROOT/tests/check-e32.py" "$WORK/plugin.e32"
+check "write DLL image, DEF and import DSO" $?
+python -I "$ROOT/tools/import-ordinals.py" "$WORK" "$WORK/maps" && grep -q '^1 F PluginValue' "$WORK/maps/plugin.imports"
+check "generated import DSO preserves exported ordinals" $?
 
 echo '== certificates =='
 "$BIN/acetylene-makekeys.exe" -dsa -name "AcetyleneC Test" "$WORK/dev.cer" "$WORK/dev.key" >"$WORK/keys.log" 2>&1
@@ -292,23 +228,20 @@ cat > "$WORK/hello.pkg" <<'EOF'
 :"AcetyleneC"
 "hello.e32"-"!:\sys\bin\hello.exe"
 EOF
-cp "$WORK/hello.e32" "$WORK/hello.e32" 2>/dev/null
-"$BIN/acetylene-sis.exe" -pkg "$WORK/hello.pkg" -o "$WORK/hello.sisx" -sdk "$SDK" >"$WORK/sis.log" 2>&1
-check "package built from pkg" $? "$(cat "$WORK/sis.log")"
-python -c "
-import sys
-d=open(sys.argv[1],'rb').read()
-sys.exit(0 if d[:4]==bytes([0x7a,0x1a,0x20,0x10]) else 1)" "$WORK/hello.sisx"
-check "package has the SISX magic" $?
-"$SDK/tools/signsis.exe" -o "$WORK/hello.sisx" >"$WORK/sis_verify.log" 2>&1
-grep -q "No primary signatures" "$WORK/sis_verify.log" && ok "Symbian signsis parses the package" || bad "signsis cannot read the package"
-"$SDK/tools/signsis.exe" -cd "$WORK/hello.sisx" "$WORK/hello.signed.sisx" "$WORK/dev.cer" "$WORK/dev.key" >"$WORK/sign.log" 2>&1
-check "signsis signs with our certificate" $? "$(head -3 "$WORK/sign.log")"
-[ -s "$WORK/hello.signed.sisx" ] && ok "signed package written" || bad "signed package missing"
-"$SDK/tools/signsis.exe" -o "$WORK/hello.signed.sisx" 2>&1 | grep -q "Primary" && ok "signature reported as Primary" || bad "signature not reported"
-
+"$BIN/acetylene-sis.exe" -pkg "$WORK/hello.pkg" -o "$WORK/hello.sisx" && python -I "$ROOT/tests/check-sisx.py" "$WORK/hello.sisx" "$WORK/hello.pkg"
+check "unsigned package payload and CRCs" $?
+for algorithm in dsa rsa; do
+    if [ "$algorithm" = rsa ]; then
+        "$BIN/acetylene-makekeys.exe" -rsa "$WORK/rsa.cer" "$WORK/rsa.key" || exit 1
+        identity=rsa
+    else
+        identity=dev
+    fi
+    "$BIN/acetylene-sis.exe" -pkg "$WORK/hello.pkg" -o "$WORK/$algorithm.sisx" -sign "$WORK/$identity.cer" "$WORK/$identity.key" && python -I "$ROOT/tests/check-sisx.py" "$WORK/$algorithm.sisx" "$WORK/hello.pkg" --signed
+    check "$algorithm signature verifies independently and covers the payload hashes" $?
+done
 echo '== crypto primitives =='
-"$BIN/acetylene-makekeys.exe" --selftest >"$WORK/selftest.log" 2>&1
+(cd "$WORK" && "$BIN/acetylene-makekeys.exe" --selftest) >"$WORK/selftest.log" 2>&1
 check "crypto selftest runs" $? "$(cat "$WORK/selftest.log")"
 grep -q "verify=OK" "$WORK/selftest.log" && ok "RSA sign/verify round-trip" || bad "RSA round-trip failed"
 grep -q "sha1(abc)=a9993e364706" "$WORK/selftest.log" && ok "SHA-1 matches the known vector" || bad "SHA-1 mismatch"
@@ -327,8 +260,7 @@ EOF
 "$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/one.c" -o "$WORK/one.o" 2>"$WORK/mf1.log"
 "$BIN/acetylene-cc.exe" -I "$ROOT/sdk/include" -I "$ROOT/sdk/include/tcc" -c "$WORK/two.c" -o "$WORK/two.o" 2>"$WORK/mf2.log"
 check "two translation units compile" $?
-"$BIN/acetylene-ld.exe" -o "$WORK/multi.elf" -L "$SDK/lib" "$WORK/one.o" "$WORK/two.o" \
-    -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2 2>"$WORK/mf3.log"
+link_exe multi "$WORK/one.o" "$WORK/two.o" >"$WORK/mf3.log" 2>&1
 check "both objects link together" $? "$(cat "$WORK/mf3.log")"
 
 echo '== plugin system =='

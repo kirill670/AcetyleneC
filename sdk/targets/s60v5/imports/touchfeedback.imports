@@ -1,0 +1,9 @@
+touchfeedback{000a0000}[2000b491].dll
+1 F _ZN14MTouchFeedback15CreateInstanceLEv
+2 F _ZN14MTouchFeedback15DestroyInstanceEv
+3 F _ZN14MTouchFeedback8InstanceEv
+4 F _ZN24CTouchFeedbackAdaptation4NewLEv
+5 F _ZTI24CTouchFeedbackAdaptation
+6 F _ZTV24CTouchFeedbackAdaptation
+7 F _ZN24CTouchFeedbackAdaptation24ControlVisibilityChangedEPK11CCoeControl
+8 F _ZN24CTouchFeedbackAdaptation13LayoutChangedEv

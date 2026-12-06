@@ -1,0 +1,17 @@
+ocrsrv{000a0000}[0f41e102].dll
+1 F _ZN16OCREngineFactory16CreateOCREngineLER18MOCREngineObserver13TOcrEngineEnvNS_11TEngineTypeE
+2 F _ZN16OCREngineFactory16ReleaseOCREngineEP19MOCREngineInterface
+3 F _ZTI10COCREngine
+4 F _ZTI10CShareData
+5 F _ZTI14CEngineAdaptor
+6 F _ZTI14COCREngineList
+7 F _ZTI18COCREngineImplBase
+8 F _ZTI24COCREngineRecognizeBlock
+9 F _ZTI25COCREngineLayoutRecognize
+10 F _ZTV10COCREngine
+11 F _ZTV10CShareData
+12 F _ZTV14CEngineAdaptor
+13 F _ZTV14COCREngineList
+14 F _ZTV18COCREngineImplBase
+15 F _ZTV24COCREngineRecognizeBlock
+16 F _ZTV25COCREngineLayoutRecognize

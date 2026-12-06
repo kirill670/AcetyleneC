@@ -1,0 +1,14 @@
+DirectoryLocalizer{000a0000}[1000fc55].dll
+1 F _ZN19CDirectoryLocalizer11SetFullPathERK7TDesC16
+2 F _ZN19CDirectoryLocalizer16AddFromResourceLER15TResourceReader
+3 F _ZN19CDirectoryLocalizer16AddFromResourceLEi
+4 F _ZN19CDirectoryLocalizer4NewLER15TResourceReader
+5 F _ZN19CDirectoryLocalizer4NewLEi
+6 F _ZN19CDirectoryLocalizer4NewLEv
+7 F _ZN19CDirectoryLocalizerD0Ev
+8 F _ZN19CDirectoryLocalizerD1Ev
+9 F _ZN19CDirectoryLocalizerD2Ev
+10 F _ZNK19CDirectoryLocalizer11IsLocalizedEv
+11 F _ZNK19CDirectoryLocalizer13LocalizedNameEv
+12 F _ZNK19CDirectoryLocalizer4IconEv
+13 F _ZNK19CDirectoryLocalizer9ExtraDataEv

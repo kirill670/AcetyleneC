@@ -1,0 +1,20 @@
+SourceLocationEffect{000a0000}[10207ad1].dll
+1 F _ZN15CSourceLocation4NewLEP21CCustomCommandUtility
+2 F _ZN15CSourceLocation4NewLER12CMMFDevSound
+3 F _ZN15CSourceLocation4NewLER16MCustomInterface
+4 F _ZN15CSourceLocation4NewLER20CMdaAudioInputStream
+5 F _ZN15CSourceLocation4NewLER20CMdaAudioToneUtility
+6 F _ZN15CSourceLocation4NewLER21CMdaAudioOutputStream
+7 F _ZN15CSourceLocation4NewLER22CMdaAudioPlayerUtility
+8 F _ZN15CSourceLocation4NewLER23CMdaAudioConvertUtility
+9 F _ZN15CSourceLocation4NewLER24CMdaAudioRecorderUtilityi
+10 F _ZN15CSourceLocationC2Ev
+11 F _ZN15CSourceLocationD0Ev
+12 F _ZN15CSourceLocationD1Ev
+13 F _ZN15CSourceLocationD2Ev
+14 F _ZNK15CSourceLocation3UidEv
+15 F _ZTI15CSourceLocation
+16 F _ZTV15CSourceLocation
+17 F _ZN15CSourceLocation4NewLER18CMidiClientUtility
+18 F _ZN15CSourceLocation4NewLER17CDrmPlayerUtility
+19 F _ZN15CSourceLocation4NewLER19CVideoPlayerUtility

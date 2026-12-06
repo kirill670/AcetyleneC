@@ -1,0 +1,11 @@
+BCardEng{000a0000}[101f4cce].dll
+1 F _ZN12CBCardEngine4NewLEP17CPbkContactEngine
+2 F _ZN12CBCardEngineD0Ev
+3 F _ZN12CBCardEngineD1Ev
+4 F _ZN12CBCardEngineD2Ev
+5 F _ZN12CBCardEngine19ImportBusinessCardLER15CPbkContactItemR11RReadStream
+6 F _ZN12CBCardEngine19ExportBusinessCardLER12RWriteStreamR15CPbkContactItem
+7 F _ZN12CBCardEngine26ImportCompactBusinessCardLER15CPbkContactItemR11RReadStream
+8 F _ZN12CBCardEngine17SupportsFieldTypeEi
+9 D _ZTI12CBCardEngine
+10 D _ZTV12CBCardEngine

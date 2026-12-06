@@ -1,0 +1,7 @@
+AlarmShared{000a0000}[101f5029].dll
+1 F _ZN11TASShdAlarm12InternalizeLER11RReadStream
+2 F _ZN11TASShdAlarm5ResetEv
+3 F _ZN11TASShdAlarmC1Ev
+4 F _ZN11TASShdAlarmC2Ev
+5 F _ZNK11TASShdAlarm12ExternalizeLER12RWriteStream
+6 F _ZN11TASShdAlarm17SetUtcNextDueTimeE5TTime

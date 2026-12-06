@@ -1,0 +1,4 @@
+gfp{000a0000}[10001255].dll
+1 F _ZN21CMsvGenericFileParser4NewLER20CRegisteredParserDllR9CMsvEntryR3RFs
+2 F _ZTI21CMsvGenericFileParser
+3 F _ZTV21CMsvGenericFileParser

@@ -297,6 +297,7 @@ void ide_init(HWND hwnd)
     strcpy(g_ide.proj.target, "s60v30");
     strcpy(g_ide.proj.uid3, "0xE0000001");
     strcpy(g_ide.proj.caps, "None");
+    g_ide.proj.heapmax = 0x100000;
     g_ide.proj.heap = 0x10000;
     g_ide.proj.stack = 0x8000;
     g_ide.dirty_layout = 1;
@@ -727,7 +728,16 @@ static void draw_menu_bar(HDC dc, int w)
     fill(dc, (RECT){0, 25, w, 26}, C_BORDER);
 }
 
-static const char *k_tool_btns[] = {"Build", "Rebuild", "Package", "Sign", "Run"};
+static const char *k_tool_btns[] = {"Build  F7", "Rebuild", "Package", "Sign SISX  F9", "Run  F5"};
+
+static const char *platform_title(const char *id)
+{
+    if (!strcmp(id, "s60v30") || !strcmp(id, "s60v3")) return "S60 3rd Edition  /  Symbian 9.1";
+    if (!strcmp(id, "s60v31")) return "S60 3rd Edition FP1  /  Symbian 9.2";
+    if (!strcmp(id, "s60v32")) return "S60 3rd Edition FP2  /  Symbian 9.3";
+    if (!strcmp(id, "s60v5")) return "S60 5th Edition  /  Symbian 9.4";
+    return id;
+}
 static const int k_tool_ids[] = {CMD_BUILD, CMD_REBUILD, CMD_PACKAGE, CMD_SIGN, CMD_RUN};
 static int g_tool_hot = -1;
 
@@ -769,9 +779,14 @@ static void draw_toolbar(HDC dc, int w)
         x += tw + 7;
     }
     {
-        char tgt[128];
-        snprintf(tgt, sizeof(tgt), "target: %s", g_ide.proj.target);
-        text_at(dc, w - text_w(dc, tgt, g_ide.font_ui) - 14, 33, tgt, C_ACCENT, g_ide.font_ui);
+        const char *target = platform_title(g_ide.proj.target);
+        int right = w - text_w(dc, target, g_ide.font_ui) - 14;
+        if (right < x + 8) {
+            target = g_ide.proj.target;
+            right = w - text_w(dc, target, g_ide.font_ui) - 14;
+        }
+        if (right >= x + 8)
+            text_at(dc, right, 33, target, C_ACCENT, g_ide.font_ui);
     }
     fill(dc, (RECT){0, 55, w, 56}, C_BORDER);
 }
@@ -2158,212 +2173,6 @@ void add_msg(const char *fmt, ...)
     m->is_error = 1;
 }
 
-static void run_build_pipeline(void)
-{
-    Doc *d = doc_active();
-    char exe_dir[512];
-    char root[512];
-    char tcc[768], ld[768], elf2e32[768], cxx[768];
-    char build_dir[768];
-    char elf_file[768];
-    char e32_file[768];
-    char objects[4096];
-    char cmd[4096];
-    int i;
-    int code;
-    int compiled = 0;
-
-    if (strcmp(g_ide.proj.target, "s60v3") == 0)
-        snprintf(g_ide.proj.target, sizeof(g_ide.proj.target), "s60v30");
-
-    if (ide_target_is_legacy(g_ide.proj.target)) {
-        run_build_legacy();
-        return;
-    }
-
-    GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
-    for (i = (int)strlen(exe_dir); i > 0 && exe_dir[i] != '\\' && exe_dir[i] != '/'; i--)
-        exe_dir[i] = 0;
-    snprintf(root, sizeof(root), "%s/../..", exe_dir);
-    snprintf(tcc, sizeof(tcc), "%s/acetylene-cc.exe", exe_dir);
-    snprintf(ld, sizeof(ld), "%s/acetylene-ld.exe", exe_dir);
-    snprintf(cxx, sizeof(cxx), "%s/acetylene-cxx.exe", exe_dir);
-    snprintf(elf2e32, sizeof(elf2e32), "%s/sdk/targets/%s/tools/elf2e32.exe", root, g_ide.proj.target);
-    snprintf(build_dir, sizeof(build_dir), "%s/build", root);
-    CreateDirectoryA(build_dir, NULL);
-    snprintf(elf_file, sizeof(elf_file), "%s/%s.elf", build_dir, g_ide.proj.name);
-    snprintf(e32_file, sizeof(e32_file), "%s/%s.e32", build_dir, g_ide.proj.name);
-
-    buf_free(&g_ide.build_log);
-    buf_init(&g_ide.build_log);
-    g_ide.nmsgs = 0;
-    g_ide.selected_msg = -1;
-    objects[0] = 0;
-
-    if (g_ide.proj.sources.count == 0) {
-        if (!d || !d->path) {
-            add_msg("open a source file or add source= lines to the .acproj");
-            ide_set_status("Build: nothing to compile");
-            return;
-        }
-        compiled = 1;
-        {
-            char gen_c[768];
-            char obj[768];
-            const char *base = ac_basename(d->path);
-            snprintf(gen_c, sizeof(gen_c), "%s/%s.gen.c", build_dir, g_ide.proj.name);
-            snprintf(obj, sizeof(obj), "%s/%.*s.o", build_dir, (int)(strrchr(base, '.') ? (size_t)(strrchr(base, '.') - base) : strlen(base)), base);
-            if (ac_has_ext(d->path, ".cpp") || ac_has_ext(d->path, ".cc")) {
-                snprintf(cmd, sizeof(cmd), "\"%s\" \"%s\" -o \"%s\"", cxx, d->path, gen_c);
-                buf_put(&g_ide.build_log, cmd, strlen(cmd));
-                buf_u8(&g_ide.build_log, 10);
-                ide_set_status("Translating C++...");
-                UpdateWindow(g_ide.hwnd);
-                if (run_capture(cmd, NULL, 0) != 0) {
-                    add_msg("C++ frontend failed");
-                    ide_set_status("C++ FAILED");
-                    return;
-                }
-                snprintf(cmd, sizeof(cmd), "\"%s\" -I\"%s/sdk/include\" -I\"%s/sdk/include/tcc\" -c \"%s\" -o \"%s\"",
-                         tcc, root, root, gen_c, obj);
-            } else {
-                snprintf(cmd, sizeof(cmd), "\"%s\" -I\"%s/sdk/include\" -I\"%s/sdk/include/tcc\" -c \"%s\" -o \"%s\"",
-                         tcc, root, root, d->path, obj);
-            }
-            buf_put(&g_ide.build_log, cmd, strlen(cmd));
-            buf_u8(&g_ide.build_log, 10);
-            ide_set_status("Compiling...");
-            UpdateWindow(g_ide.hwnd);
-            if (run_capture(cmd, NULL, 0) != 0) {
-                if (g_ide.nmsgs == 0)
-                    add_msg("compiler failed");
-                ide_set_status("Compile FAILED");
-                return;
-            }
-            snprintf(objects, sizeof(objects), "\"%s\"", obj);
-        }
-    } else {
-        for (i = 0; i < g_ide.proj.sources.count; i++) {
-            const char *src = g_ide.proj.sources.items[i];
-            char full[768];
-            char gen_c[768];
-            char obj[768];
-            const char *base;
-            char stem[256];
-            size_t sl;
-            if (src[1] == ':') {
-                snprintf(full, sizeof(full), "%s", src);
-            } else {
-                snprintf(full, sizeof(full), "%s/%s", root, src);
-            }
-            base = ac_basename(full);
-            sl = strlen(base);
-            if (strrchr(base, '.'))
-                sl = (size_t)(strrchr(base, '.') - base);
-            snprintf(stem, sizeof(stem), "%.*s", (int)(sl > 200 ? 200 : sl), base);
-            snprintf(obj, sizeof(obj), "%s/%s.o", build_dir, stem);
-            if (ac_has_ext(full, ".cpp") || ac_has_ext(full, ".cc")) {
-                snprintf(gen_c, sizeof(gen_c), "%s/%s.gen.c", build_dir, stem);
-                snprintf(cmd, sizeof(cmd), "\"%s\" \"%s\" -o \"%s\"", cxx, full, gen_c);
-                buf_put(&g_ide.build_log, cmd, strlen(cmd));
-                buf_u8(&g_ide.build_log, 10);
-                if (run_capture(cmd, NULL, 0) != 0) {
-                    add_msg("C++ frontend failed for %s", base);
-                    ide_set_status("C++ FAILED");
-                    return;
-                }
-                snprintf(cmd, sizeof(cmd), "\"%s\" -I\"%s/sdk/include\" -I\"%s/sdk/include/tcc\" -c \"%s\" -o \"%s\"",
-                         tcc, root, root, gen_c, obj);
-            } else {
-                snprintf(cmd, sizeof(cmd), "\"%s\" -I\"%s/sdk/include\" -I\"%s/sdk/include/tcc\" -c \"%s\" -o \"%s\"",
-                         tcc, root, root, full, obj);
-            }
-            buf_put(&g_ide.build_log, cmd, strlen(cmd));
-            buf_u8(&g_ide.build_log, 10);
-            ide_set_status("Compiling %s...", base);
-            UpdateWindow(g_ide.hwnd);
-            if (run_capture(cmd, NULL, 0) != 0) {
-                if (g_ide.nmsgs == 0)
-                    add_msg("compiler failed for %s", base);
-                ide_set_status("Compile FAILED: %s", base);
-                return;
-            }
-            if (strlen(objects) + strlen(obj) + 4 < sizeof(objects)) {
-                if (objects[0])
-                    strncat(objects, " ", sizeof(objects) - strlen(objects) - 1);
-                strncat(objects, "\"", sizeof(objects) - strlen(objects) - 1);
-                strncat(objects, obj, sizeof(objects) - strlen(objects) - 1);
-                strncat(objects, "\"", sizeof(objects) - strlen(objects) - 1);
-            }
-        }
-    }
-    (void)compiled;
-
-    if (g_ide.proj.is_dll) {
-        snprintf(cmd, sizeof(cmd),
-                 "\"%s\" -o \"%s\" -L \"%s/sdk/targets/%s/lib\" -e E32Dll %s -lestlib -leuser -ldrtaeabi -lusrt2_2",
-                 ld, elf_file, root, g_ide.proj.target, objects);
-    } else {
-        snprintf(cmd, sizeof(cmd),
-                 "\"%s\" -o \"%s\" -L \"%s/sdk/targets/%s/lib\" %s -lecrt0 -lestlib -leuser -ldrtaeabi -lusrt2_2",
-                 ld, elf_file, root, g_ide.proj.target, objects);
-    }
-    buf_put(&g_ide.build_log, cmd, strlen(cmd));
-    buf_u8(&g_ide.build_log, 10);
-    ide_set_status("Linking...");
-    UpdateWindow(g_ide.hwnd);
-    code = run_capture(cmd, NULL, 0);
-    if (code != 0) {
-        add_msg("linker failed with exit code %d (see output)", code);
-        ide_set_status("Link FAILED");
-        return;
-    }
-
-    if (g_ide.proj.is_dll) {
-        char def_file[768];
-        char dso_file[768];
-        char linkas[768];
-        snprintf(def_file, sizeof(def_file), "%s/%s.def", build_dir, g_ide.proj.name);
-        snprintf(dso_file, sizeof(dso_file), "%s/%s.dso", build_dir, g_ide.proj.name);
-        snprintf(linkas, sizeof(linkas), "%s{000a0000}[%s].dll", g_ide.proj.name, g_ide.proj.uid3);
-        snprintf(cmd, sizeof(cmd),
-                 "\"%s\" --elfinput=\"%s\" --output=\"%s\" --targettype=DLL --uid1=0x10000079 --uid2=0x1000008D "
-                 "--uid3=%s --sid=%s --dlldata --uncompressed --defoutput=\"%s\" --dso=\"%s\" --linkas=\"%s\"",
-                 elf2e32, elf_file, e32_file, g_ide.proj.uid3, g_ide.proj.uid3, def_file, dso_file, linkas);
-    } else {
-        snprintf(cmd, sizeof(cmd),
-                 "\"%s\" --elfinput=\"%s\" --output=\"%s\" --targettype=EXE --uid1=0x1000007A --uid2=0x100039CE "
-                 "--uid3=%s --sid=%s --heap=%d --stack=%d --uncompressed",
-                 elf2e32, elf_file, e32_file, g_ide.proj.uid3, g_ide.proj.uid3, g_ide.proj.heap, g_ide.proj.stack);
-    }
-    buf_put(&g_ide.build_log, cmd, strlen(cmd));
-    buf_u8(&g_ide.build_log, 10);
-    ide_set_status("Post-linking (elf2e32)...");
-    UpdateWindow(g_ide.hwnd);
-    code = run_capture(cmd, NULL, 0);
-    if (code != 0) {
-        add_msg("elf2e32 failed with exit code %d (see output)", code);
-        plugins_fire(5, "elf2e32");
-        ide_set_status("E32 FAILED");
-        return;
-    }
-    {
-        char fix_cmd[2048];
-        char fixed_file[768];
-        snprintf(fixed_file, sizeof(fixed_file), "%s/%s.imp.e32", build_dir, g_ide.proj.name);
-        snprintf(fix_cmd, sizeof(fix_cmd), "\"%s/acetylene-e32fix.exe\" -elf \"%s\" -in \"%s\" -out \"%s\"",
-                 exe_dir, elf_file, e32_file, fixed_file);
-        buf_put(&g_ide.build_log, fix_cmd, strlen(fix_cmd));
-        buf_u8(&g_ide.build_log, 10);
-        if (run_capture(fix_cmd, NULL, 0) == 0) {
-            DeleteFileA(e32_file);
-            MoveFileA(fixed_file, e32_file);
-        }
-    }
-    plugins_fire(4, e32_file);
-    ide_set_status("Build OK: %s", e32_file);
-}
-
 static int output_log_lines(void);
 static int output_max_scroll(void);
 
@@ -2373,7 +2182,31 @@ void ide_build(void)
     ide_set_status("Building...");
     InvalidateRect(g_ide.hwnd, NULL, FALSE);
     UpdateWindow(g_ide.hwnd);
-    run_build_pipeline();
+    g_ide.build_ok = 0;
+    g_ide.last_sisx[0] = 0;
+    g_ide.show_output = 1;
+    ide_layout();
+    buf_free(&g_ide.build_log);
+    g_ide.nmsgs = 0;
+    g_ide.selected_msg = -1;
+    for (int i = 0; i < g_ide.ndocs; i++) {
+        Doc *d = &g_ide.docs[i];
+        if (d->path && d->modified) {
+            ide_save_file(i, 0);
+            if (d->modified) {
+                add_msg("Cannot save %s", d->path);
+                ide_set_status("Build stopped before compiling");
+                g_ide.building = 0;
+                return;
+            }
+        }
+    }
+    if (ide_target_is_legacy(g_ide.proj.target)) {
+        run_build_legacy();
+        g_ide.build_ok = g_ide.nmsgs == 0;
+    } else {
+        g_ide.build_ok = ide_native_build();
+    }
     g_ide.building = 0;
     g_ide.output_scroll = output_max_scroll();
     InvalidateRect(g_ide.hwnd, NULL, FALSE);
@@ -3542,6 +3375,7 @@ static void free_all(void)
     for (i = 0; i < g_ide.ndocs; i++)
         doc_free(&g_ide.docs[i]);
     sv_free(&g_ide.proj.sources);
+    sv_free(&g_ide.proj.files);
     sv_free(&g_ide.proj.libs);
     sv_free(&g_ide.tree_files);
     buf_free(&g_ide.build_log);
@@ -3719,6 +3553,9 @@ void ide_new_project(void)
     sv_free(&g_ide.tree_files);
     sv_init(&g_ide.tree_files);
     sv_push(&g_ide.tree_files, src);
+    sv_free(&g_ide.proj.files);
+    sv_free(&g_ide.proj.libs);
+    g_ide.proj.pkg[0] = g_ide.last_sisx[0] = 0;
     ide_save_project();
     ide_open_file(src);
     ide_set_status("Created project %s", g_ide.proj.name);
@@ -3742,6 +3579,17 @@ void ide_save_project(void)
     for (i = 0; i < g_ide.proj.libs.count; i++) {
         snprintf(line, sizeof(line), "lib=%s\n", g_ide.proj.libs.items[i]);
         buf_put(&b, line, strlen(line));
+    }
+    snprintf(line, sizeof(line), "heapmax=%d\n", g_ide.proj.heapmax);
+    buf_put(&b, line, strlen(line));
+    if (g_ide.proj.pkg[0]) {
+        snprintf(line, sizeof(line), "pkg=%s\n", g_ide.proj.pkg);
+        buf_put(&b, line, strlen(line));
+    }
+    for (i = 0; i < g_ide.proj.files.count; i++) {
+        buf_put(&b, "file=", 5);
+        buf_put(&b, g_ide.proj.files.items[i], strlen(g_ide.proj.files.items[i]));
+        buf_u8(&b, 10);
     }
     ac_write_file(g_ide.proj.project_path, b.data, b.len);
     buf_free(&b);
@@ -3829,6 +3677,7 @@ void ide_open_project(const char *path)
     snprintf(g_ide.proj.project_path, sizeof(g_ide.proj.project_path), "%s", path);
     sv_free(&g_ide.proj.sources);
     sv_init(&g_ide.proj.sources);
+    sv_free(&g_ide.proj.files);
     sv_free(&g_ide.proj.libs);
     sv_init(&g_ide.proj.libs);
     sv_free(&g_ide.tree_files);
@@ -3836,12 +3685,22 @@ void ide_open_project(const char *path)
     g_ide.tree_sel = -1;
     g_ide.tree_scroll = 0;
     g_ide.proj.is_dll = 0;
+    g_ide.proj.heap = 0x10000;
+    g_ide.proj.heapmax = 0x100000;
+    g_ide.proj.stack = 0x8000;
+    strcpy(g_ide.proj.name, "untitled");
+    strcpy(g_ide.proj.uid3, "0xE0000001");
+    strcpy(g_ide.proj.target, "s60v30");
+    strcpy(g_ide.proj.caps, "None");
+    g_ide.proj.pkg[0] = g_ide.proj.out_dir[0] = g_ide.last_sisx[0] = 0;
+    g_ide.build_ok = 0;
     p = (char *)b.data;
     while (*p) {
         char *nl = strchr(p, '\n');
         char *eq;
         if (nl)
             *nl = 0;
+        p[strcspn(p, "\r")] = 0;
         eq = strchr(p, '=');
         if (eq) {
             *eq = 0;
@@ -3855,17 +3714,20 @@ void ide_open_project(const char *path)
                 snprintf(g_ide.proj.caps, sizeof(g_ide.proj.caps), "%s", eq + 1);
             else if (strcmp(p, "heap") == 0)
                 g_ide.proj.heap = (int)strtol(eq + 1, NULL, 0);
+            else if (strcmp(p, "file") == 0)
+                sv_push(&g_ide.proj.files, eq + 1);
+            else if (strcmp(p, "pkg") == 0)
+                snprintf(g_ide.proj.pkg, sizeof(g_ide.proj.pkg), "%s", eq + 1);
+            else if (strcmp(p, "heapmax") == 0)
+                g_ide.proj.heapmax = (int)strtol(eq + 1, NULL, 0);
             else if (strcmp(p, "stack") == 0)
                 g_ide.proj.stack = (int)strtol(eq + 1, NULL, 0);
             else if (strcmp(p, "is_dll") == 0)
                 g_ide.proj.is_dll = (int)strtol(eq + 1, NULL, 0);
             else if (strcmp(p, "source") == 0) {
                 char full[MAX_PATH];
-                char projdir[MAX_PATH];
                 sv_push(&g_ide.proj.sources, eq + 1);
-                snprintf(projdir, sizeof(projdir), "%s", path);
-                path_dir_of(projdir);
-                resolve_relative(projdir, eq + 1, full, sizeof(full));
+                ide_project_file(eq + 1, full, sizeof(full));
                 tree_add_file(full);
             } else if (strcmp(p, "lib") == 0) {
                 sv_push(&g_ide.proj.libs, eq + 1);
@@ -3886,8 +3748,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     WNDCLASSA wc;
     HWND hwnd;
     MSG msg;
+    const char *action = NULL;
     (void)prev;
-    (void)cmdline;
+    if (!strncmp(cmdline, "--sign ", 7)) { action = "sign"; cmdline += 7; }
+    else if (!strncmp(cmdline, "--build ", 8)) { action = "build"; cmdline += 8; }
     InitCommonControls();
     CoInitialize(NULL);
     memset(&wc, 0, sizeof(wc));
@@ -3931,6 +3795,23 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 InvalidateRect(hwnd, NULL, FALSE);
             }
         }
+    }
+    if (action) {
+        int ok = 0;
+        if (g_ide.proj.project_path[0]) {
+            ide_host_run_named(action);
+            ok = !strcmp(action, "sign") ? g_ide.last_sisx[0] != 0 : g_ide.build_ok;
+        } else {
+            add_msg("Cannot open the requested project");
+        }
+        if (g_ide.build_log.len)
+            fwrite(g_ide.build_log.data, 1, g_ide.build_log.len, stdout);
+        for (int i = 0; i < g_ide.nmsgs; ++i)
+            fprintf(stderr, "%s\n", g_ide.msgs[i].message);
+        if (ok) fprintf(stdout, "%s\n", g_ide.status);
+        SendMessageA(hwnd, WM_CLOSE, 0, 0);
+        CoUninitialize();
+        return ok ? 0 : 1;
     }
     while (GetMessageA(&msg, NULL, 0, 0) > 0) {
         TranslateMessage(&msg);

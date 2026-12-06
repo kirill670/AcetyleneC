@@ -243,17 +243,5 @@ void ac_random(void *buf, size_t len)
     }
     if (fn && fn(buf, (ULONG)len))
         return;
-    {
-        static u64 seed;
-        u8 *p = buf;
-        size_t i;
-        if (!seed)
-            seed = (u64)GetTickCount64() ^ ((u64)(uintptr_t)&seed << 17) ^ 0x9e3779b97f4a7c15ull;
-        for (i = 0; i < len; i++) {
-            seed ^= seed << 13;
-            seed ^= seed >> 7;
-            seed ^= seed << 17;
-            p[i] = (u8)(seed >> 24);
-        }
-    }
+    ac_die("system random number generator unavailable");
 }

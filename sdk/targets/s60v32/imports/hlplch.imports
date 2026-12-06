@@ -1,0 +1,6 @@
+hlplch{000a0000}[101f423b].dll
+1 F _ZN11HlpLauncher22LaunchHelpApplicationLER10RWsSession
+2 F _ZN11HlpLauncher22LaunchHelpApplicationLER10RWsSession4TUid
+3 F _ZN11HlpLauncher22LaunchHelpApplicationLER10RWsSessionP9CArrayFixI15TCoeHelpContextE
+4 F _ZTI11CHlpCmdLine
+5 F _ZTV11CHlpCmdLine

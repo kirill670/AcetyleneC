@@ -82,6 +82,8 @@ typedef struct {
     char icon[260];
     StrVec sources;
     StrVec libs;
+    StrVec files;
+    int heapmax;
     int heap;
     int stack;
     char out_dir[260];
@@ -117,6 +119,7 @@ typedef struct {
     int selected_msg;
     Buf build_log;
     int building;
+    int build_ok;
     HANDLE build_proc;
     Project proj;
     int show_output;
@@ -162,6 +165,10 @@ void ide_mouse_up(int x, int y);
 void ide_mouse_move(int x, int y, int buttons);
 void ide_wheel(int delta, int keys, int x, int y);
 void ide_build(void);
+int ide_native_build(void);
+void ide_native_package(int sign);
+void ide_sdk_root(char root[MAX_PATH]);
+void ide_project_file(const char *rel,char *out,int cap);
 void ide_new_project(void);
 void ide_open_project(const char *path);
 void ide_save_project(void);

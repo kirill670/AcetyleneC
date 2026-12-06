@@ -1,0 +1,17 @@
+EcmtClient{000a0000}[1020344d].dll
+1 F _ZN5REcmt11WriteFormatE11TRefByValueIK7TDesC16Ez
+2 F _ZN5REcmt18SetServerObserverLE4TUidP19MEcmtServerObserver
+3 F _ZN5REcmt18SetServerObserverLEP19MEcmtServerObserver
+4 F _ZN5REcmt4SendEjRK6TDesC8
+5 F _ZN5REcmt5CloseEv
+6 F _ZN5REcmt5WriteERK7TDesC16
+7 F _ZN5REcmt7ConnectEv
+8 F _ZN5REcmtC1Ev
+9 F _ZN5REcmtC2Ev
+10 F _ZN5REcmtD1Ev
+11 F _ZN5REcmtD2Ev
+12 D _ZTI19CEcmtServerListener
+13 D _ZTV19CEcmtServerListener
+14 F _ZN5REcmt12SWriteFormatE11TRefByValueIK7TDesC16Ez
+15 F _ZN5REcmt6SWriteERK7TDesC16
+16 F _ZN5REcmt6SCloseEv

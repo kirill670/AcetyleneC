@@ -444,7 +444,7 @@ typedef struct TokenSym {
     char str[1];
 } TokenSym;
 
-#ifdef TCC_TARGET_PE
+#if defined(TCC_TARGET_PE) || defined(TCC_TARGET_SYMBIAN)
 typedef unsigned short nwchar_t;
 #else
 typedef int nwchar_t;

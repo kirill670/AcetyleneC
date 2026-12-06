@@ -1,0 +1,5 @@
+imps{000a0000}[10003c4e].dll
+1 F _ZN15CImap4ServerMtm4NewLER17CRegisteredMtmDllP15CMsvServerEntry
+2 F _ZTI15CImap4ServerMtm
+3 F _ZTV15CImap4ServerMtm
+4 F _ZN15CImap4ServerMtm10Extension_EjRPvS0_

@@ -1,0 +1,17 @@
+ektran{000a0000}[100039e1].dll
+1 F _ZN12CCaptureKeys13SetCaptureKeyEmRK11TCaptureKey
+2 F _ZN12CCaptureKeys13SetCaptureKeyEmRK11TCaptureKeyh
+3 F _ZN12CCaptureKeys14AddCaptureKeyLERK11TCaptureKey
+4 F _ZN12CCaptureKeys14AddCaptureKeyLERK11TCaptureKeyh
+5 F _ZN12CCaptureKeys16CancelCaptureKeyEm
+6 F _ZN12CCaptureKeys20CancelAllCaptureKeysEm
+7 F _ZN12CCaptureKeys9ConstructEv
+8 F _ZN12CCaptureKeysC1Ev
+9 F _ZN12CCaptureKeysC2Ev
+10 F _ZN12CCaptureKeysD0Ev
+11 F _ZN12CCaptureKeysD1Ev
+12 F _ZN12CCaptureKeysD2Ev
+13 F _ZN14CKeyTranslator3NewEv
+14 F _ZNK12CCaptureKeys18ProcessCaptureKeysER8TKeyData
+15 D _ZTI12CCaptureKeys
+16 D _ZTV12CCaptureKeys

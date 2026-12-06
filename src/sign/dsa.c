@@ -63,7 +63,6 @@ int dsa_sign(DsaKey *k, const u8 hash[20], u8 r_out[20], u8 s_out[20])
     bn_from_bytes(&h, hash, 20);
     bn_mod(&h, &h, &q);
     for (;;) {
-        bn_from_bytes(&kk, buf, sizeof(buf));
         ac_random(buf, sizeof(buf));
         bn_from_bytes(&kk, buf, sizeof(buf));
         bn_mod(&kk, &kk, &q);

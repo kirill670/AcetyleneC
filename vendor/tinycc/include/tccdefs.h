@@ -57,7 +57,7 @@
     #define __ORDER_LITTLE_ENDIAN__ 1234
     #define __ORDER_BIG_ENDIAN__ 4321
     #define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__
-#if defined _WIN32
+#if defined _WIN32 || defined __SYMBIAN32__
     #define __WCHAR_TYPE__ unsigned short
     #define __WINT_TYPE__ unsigned short
 #elif defined __linux__

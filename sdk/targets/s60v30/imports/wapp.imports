@@ -1,0 +1,18 @@
+wapp{000a0000}[1000526c].dll
+1 F _ZN22CMsvBIOWapAccessParser4NewLER20CRegisteredParserDllR9CMsvEntryR3RFs
+2 D _ZTI13CIspTableData
+3 D _ZTI13CWappBookmark
+4 D _ZTI16CWapIpBearerData
+5 D _ZTI18CWapGprsBearerData
+6 D _ZTI20CWapCharsetConverter
+7 D _ZTI21CMMSSettingsProxyBase
+8 D _ZTI22CMsvBIOWapAccessParser
+9 F "_._.absent_export_9"
+10 D _ZTV13CIspTableData
+11 D _ZTV13CWappBookmark
+12 D _ZTV16CWapIpBearerData
+13 D _ZTV18CWapGprsBearerData
+14 D _ZTV20CWapCharsetConverter
+15 D _ZTV21CMMSSettingsProxyBase
+16 D _ZTV22CMsvBIOWapAccessParser
+17 F "_._.absent_export_17"

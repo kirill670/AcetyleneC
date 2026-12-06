@@ -1,0 +1,4 @@
+BIOS{000a0000}[1000125c].dll
+1 F _ZN13CBIOServerMtm4NewLER17CRegisteredMtmDllP15CMsvServerEntry
+2 D _ZTI13CBIOServerMtm
+3 D _ZTV13CBIOServerMtm

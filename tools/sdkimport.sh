@@ -1,5 +1,5 @@
 #!/bin/sh
-set +e
+set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IS="$ROOT/.cache/extract/is"
 OUT="$ROOT/sdk/targets"
@@ -75,7 +75,17 @@ import_target() {
     name="$1"
     src="$2"
     dest="$OUT/$name"
+    if [ "$FMT" = eabi ]; then
+        inc="$(first_dir "$src/CPP_API/epoc32/include" "$src/Epoc32/include" "$src/epoc32/include")"
+        rel="$(first_dir "$src/CPP_API/epoc32/release/armv5/lib" "$src/Epoc32/release/armv5/lib" "$src/epoc32/release/armv5/lib")"
+        test -s "$dest/target.ini"
+        mkdir -p "$dest/include" "$dest/imports"
+        python -I "$ROOT/tools/import-ordinals.py" "$rel" "$dest/imports"
+        cp -R "$inc/." "$dest/include/"
+        return
+    fi
     echo "== $name"
+    test -d "$src"
     rm -rf "$dest"
     mkdir -p "$dest/include" "$dest/lib" "$dest/tools"
 

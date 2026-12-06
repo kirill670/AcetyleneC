@@ -1,0 +1,7 @@
+ProfileEngine{000a0000}[100058fa].dll
+1 F _ZN13ProEngFactory10NewEngineLER3RFs
+2 F _ZN13ProEngFactory10NewEngineLEv
+3 F _ZN13ProEngFactory11NewEngineLCER3RFs
+4 F _ZN13ProEngFactory11NewEngineLCEv
+5 F _ZN13ProEngFactory17NewNotifyHandlerLEv
+6 F _ZN13ProEngFactory19NewAlertToneSeekerLEv

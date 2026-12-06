@@ -1,0 +1,11 @@
+mmscli{000a0000}[100058dc].dll
+1 F _ZN13CMmsClientMtm4NewLER17CRegisteredMtmDllR11CMsvSession
+2 F _ZN25CMmsNotificationClientMtm4NewLER17CRegisteredMtmDllR11CMsvSession
+3 F _ZTI13CMmsClientMtm
+4 F _ZTI25CMmsNotificationClientMtm
+5 F _ZTV13CMmsClientMtm
+6 F _ZTV25CMmsNotificationClientMtm
+7 F _ZTI20CMmsAttachmentWaiter
+8 F _ZTI24CMmsSendMessageOperation
+9 F _ZTV20CMmsAttachmentWaiter
+10 F _ZTV24CMmsSendMessageOperation

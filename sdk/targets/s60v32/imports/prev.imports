@@ -1,0 +1,17 @@
+prev{000a0000}[10003a53].dll
+1 F _Z12InternalizeLRN18CPrintPreviewImage12TMarginStateER11RReadStream
+2 F _ZN18CPrintPreviewImage10SetMarginsENS_12TMarginStateE
+3 F _ZN18CPrintPreviewImage11SetNumBandsEi
+4 F _ZN18CPrintPreviewImage11SetObserverER21MPrintProcessObserver
+5 F _ZN18CPrintPreviewImage4NewLER11CPrintSetupR18MPageRegionPrinterR10RWsSessionR7RWindowRK5TSizeRK19TPrintPreviewFormat
+6 F _ZN18CPrintPreviewImage5DrawLERK6TPointRK5TRect
+7 F _ZN18CPrintPreviewImage7FormatLEiii
+8 F _ZN18CPrintPreviewImageD0Ev
+9 F _ZN18CPrintPreviewImageD1Ev
+10 F _ZN18CPrintPreviewImageD2Ev
+11 F _ZTI18CPrintPreviewImage
+12 F _ZTV18CPrintPreviewImage
+13 F _ZTI15CPrintPreviewGc
+14 F _ZTI19CPrintPreviewDevice
+15 F _ZTV15CPrintPreviewGc
+16 F _ZTV19CPrintPreviewDevice

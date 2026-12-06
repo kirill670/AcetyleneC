@@ -1,0 +1,10 @@
+ecam{000a0000}[101fb4c3].dll
+1 F _ZN7CCamera13NewDuplicateLER15MCameraObserveri
+2 F _ZN7CCamera16CamerasAvailableEv
+3 F _ZN7CCamera4NewLER15MCameraObserveri
+4 F _ZN10TECAMEventC1E4TUidi
+5 F _ZN10TECAMEventC1Ev
+6 F _ZN10TECAMEventC2E4TUidi
+7 F _ZN10TECAMEventC2Ev
+8 F _ZN7CCamera13NewDuplicateLER16MCameraObserver2i
+9 F _ZN7CCamera4NewLER16MCameraObserver2ii

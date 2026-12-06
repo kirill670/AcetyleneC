@@ -1,0 +1,16 @@
+Dopplerbase{000a0000}[10207aa2].dll
+1 F _ZN8CDoppler10SetFactorLEm
+2 F _ZN8CDoppler12DoEffectDataEv
+3 F _ZN8CDoppler13SetEffectDataERK6TDesC8
+4 F _ZN8CDoppler17CartesianVelocityERlS0_S0_
+5 F _ZN8CDoppler17SphericalVelocityERlS0_S0_
+6 F _ZN8CDoppler21SetCartesianVelocityLElll
+7 F _ZN8CDoppler21SetSphericalVelocityLElll
+8 F _ZN8CDopplerC2Ev
+9 F _ZN8CDopplerD0Ev
+10 F _ZN8CDopplerD1Ev
+11 F _ZN8CDopplerD2Ev
+12 F _ZNK8CDoppler6FactorEv
+13 F _ZNK8CDoppler9FactorMaxEv
+14 F _ZTI8CDoppler
+15 F _ZTV8CDoppler

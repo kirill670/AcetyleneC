@@ -1,0 +1,26 @@
+eikcdlg{000a0000}[10004890].dll
+1 F _ZN12CEikDebugWin19HandlePointerEventLERK13TPointerEvent
+2 F _ZN13CEikDebugKeys19HandlePointerEventLERK13TPointerEvent
+3 F _ZN14CEikInfoDialog18ExtensionInterfaceE4TUid
+4 F _ZN14CEikInfoDialog19HandlePointerEventLERK13TPointerEvent
+5 F _ZN14CEikInfoDialog21CEikDialog_Reserved_1Ev
+6 F _ZN14CEikInfoDialog21CEikDialog_Reserved_2Ev
+7 F _ZN14CEikInfoDialog8RunDlgLDERK7TDesC16S2_NS_9TExitKeysE
+8 F _ZN14CEikInfoDialogC1ERK7TDesC16S2_NS_9TExitKeysE
+9 F _ZN14CEikInfoDialogC2ERK7TDesC16S2_NS_9TExitKeysE
+10 F _ZN15CEikCDlgLibrary11InitializeLEv
+11 F _ZN15CEikCDlgLibrary12ResourceFileEv
+12 F _ZN15CEikCDlgLibrary14ControlFactoryEv
+13 F _ZN15CEikCDlgLibrary18RequestInfoDialogLEv
+14 F _ZN15CEikCDlgLibrary19RequestQueryDialogLEv
+15 F _ZN21CEikCDlgDialogFactory4NewLEv
+16 F _ZN9CEikAlert18ExtensionInterfaceE4TUid
+17 F _ZN9CEikAlert19HandlePointerEventLERK13TPointerEvent
+18 D _ZTI12CEikDebugWin
+19 D _ZTI13CEikDebugKeys
+20 D _ZTI14CEikInfoDialog
+21 D _ZTI9CEikAlert
+22 D _ZTV12CEikDebugWin
+23 D _ZTV13CEikDebugKeys
+24 D _ZTV14CEikInfoDialog
+25 D _ZTV9CEikAlert

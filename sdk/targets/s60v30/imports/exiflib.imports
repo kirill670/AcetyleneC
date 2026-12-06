@@ -1,0 +1,6 @@
+ExifLib{000a0000}[101f864a].dll
+1 F _ZN11CExifModify4NewLERK6TDesC8NS_14TOperationModeE
+2 F _ZN12TExifTagInfoC1EtN8CExifTag16TExifTagDataTypeEm
+3 F _ZN12TExifTagInfoC2EtN8CExifTag16TExifTagDataTypeEm
+4 F _ZN9CExifRead4NewLERK6TDesC8
+5 F _ZN11CExifModify4NewLEv

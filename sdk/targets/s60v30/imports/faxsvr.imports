@@ -1,0 +1,16 @@
+faxsvr{000a0000}[10004c8a].dll
+1 F LibEntry
+2 D _ZTI10CFaxClass1
+3 D _ZTI10CFaxClass2
+4 D _ZTI11CFaxClass20
+5 D _ZTI11CFaxSession
+6 D _ZTI15CFaxModemDriver
+7 D _ZTI9CFaxModem
+8 D _ZTIN11CFaxSession11CFaxRequestE
+9 D _ZTV10CFaxClass1
+10 D _ZTV10CFaxClass2
+11 D _ZTV11CFaxClass20
+12 D _ZTV11CFaxSession
+13 D _ZTV15CFaxModemDriver
+14 D _ZTV9CFaxModem
+15 D _ZTVN11CFaxSession11CFaxRequestE

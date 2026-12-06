@@ -1,0 +1,21 @@
+SatInfo{000a0000}[101f85a1].dll
+1 F _ZN16CSatelliteInfoUI22HandleForegroundEventLEi
+2 F _ZN16CSatelliteInfoUI4NewLEv
+3 F _ZN16CSatelliteInfoUI9ExecuteLDERK7TDesC16
+4 F _ZN16CSatelliteInfoUID0Ev
+5 F _ZN16CSatelliteInfoUID1Ev
+6 F _ZN16CSatelliteInfoUID2Ev
+7 D _ZTI10CSatellite
+8 D _ZTI13CSatelliteEng
+9 D _ZTI16CSatelliteDialog
+10 D _ZTI16CSatelliteInfoUI
+11 D _ZTI17CSatelliteLBModel
+12 D _ZTI17CSatelliteListBox
+13 D _ZTI20CSatelliteItemDrawer
+14 D _ZTV10CSatellite
+15 D _ZTV13CSatelliteEng
+16 D _ZTV16CSatelliteDialog
+17 D _ZTV16CSatelliteInfoUI
+18 D _ZTV17CSatelliteLBModel
+19 D _ZTV17CSatelliteListBox
+20 D _ZTV20CSatelliteItemDrawer

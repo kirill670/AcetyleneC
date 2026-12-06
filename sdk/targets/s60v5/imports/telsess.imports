@@ -1,0 +1,17 @@
+telsess{000a0000}[10001502].dll
+1 F _ZN14CTelnetSession5WriteERK6TDesC8
+2 F _ZN14CTelnetSession7ConnectERK7TDesC16j
+3 F _ZN14CTelnetSession7ConnectERK9TInetAddr
+4 F _ZN14CTelnetSession7ConnectERK9TInetAddrj
+5 F _ZN14CTelnetSession10ConstructLERK13TTelnetConfigPK19MTelnetNotification
+6 F _ZN14CTelnetSession10DisconnectEv
+7 F _ZN14CTelnetSession13DoForceLogoutEv
+8 F _ZN14CTelnetSession14DoModifyConfigER13TTelnetConfig
+9 F _Z18ClientStubOrdinal1v
+10 F _ZN14CTelnetSession4NewLERK13TTelnetConfigPK19MTelnetNotification
+11 F _ZN14CTelnetSession12OptionStatusER13TOptionStatus
+12 F _ZN14CTelnetSession4ReadEv
+13 F _ZN14CTelnetSession5WriteER18TTelnetUserControl
+14 F _ZN14CTelnetSession7ConnectERK7TDesC16
+15 F _ZTI14CTelnetSession
+16 F _ZTV14CTelnetSession

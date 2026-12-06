@@ -2915,11 +2915,19 @@ static void create_arm_attribute_section(TCCState *s1)
     unsigned char *ptr = section_ptr_add(attr, sizeof(arm_attr));
     attr->sh_addralign = 1;
     memcpy(ptr, arm_attr, sizeof(arm_attr));
+#ifdef TCC_TARGET_SYMBIAN
+    ptr[17] = '5';
+    ptr[20] = 4;
+    ptr[28] = 2;
+    ptr[42] = s1->float_abi == ARM_HARD_FLOAT;
+    ptr[44] = 0;
+#else
     if (s1->float_abi != ARM_HARD_FLOAT) {
         ptr[26] = 0x00; // 'FP_arch', 'No'
         ptr[41] = 0x1e; // 'ABI_optimization_goals'
         ptr[42] = 0x06; // 'Aggressive Debug'
     }
+#endif
 }
 #endif
 
@@ -3204,7 +3212,9 @@ static int elf_output_obj(TCCState *s1, const char *filename)
 {
     Section *s;
     int i, ret, file_offset;
-    /* Allocate strings for section names */
+#ifdef TCC_TARGET_SYMBIAN
+    create_arm_attribute_section(s1);
+#endif
     alloc_sec_names(s1, 1);
     file_offset = (sizeof (ElfW(Ehdr)) + 3) & -4;
     file_offset += s1->nb_sections * sizeof(ElfW(Shdr));

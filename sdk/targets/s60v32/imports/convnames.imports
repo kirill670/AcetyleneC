@@ -1,0 +1,12 @@
+CONVNAMES{000a0000}[10009318].DLL
+1 F _ZN21CCnvCharacterSetNames4NewLER3RFsRK6TArrayIN25CCnvCharacterSetConverter13SCharacterSetEE
+2 F _ZN21CCnvCharacterSetNames5NewLCER3RFsRK6TArrayIN25CCnvCharacterSetConverter13SCharacterSetEE
+3 F _ZN21CCnvCharacterSetNamesD0Ev
+4 F _ZN21CCnvCharacterSetNamesD1Ev
+5 F _ZN21CCnvCharacterSetNamesD2Ev
+6 F _ZNK21CCnvCharacterSetNames17IdentifierAtIndexEi
+7 F _ZNK21CCnvCharacterSetNames17IndexOfIdentifierEj
+8 F _ZTI21CCnvCharacterSetNames
+9 F _ZTV21CCnvCharacterSetNames
+10 F _ZThn4_N21CCnvCharacterSetNamesD0Ev
+11 F _ZThn4_N21CCnvCharacterSetNamesD1Ev

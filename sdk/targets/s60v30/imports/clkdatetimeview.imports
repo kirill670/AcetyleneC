@@ -1,0 +1,10 @@
+clkdatetimeView{000a0000}[10005906].dll
+1 F _ZN16CClkDateTimeView15InitCurrentItemEv
+2 F _ZN16CClkDateTimeView5NewLCE4TUidi
+3 F _ZN16CClkDateTimeViewD0Ev
+4 F _ZN16CClkDateTimeViewD1Ev
+5 F _ZN16CClkDateTimeViewD2Ev
+6 D _ZTI16CClkDateTimeView
+7 D _ZTI25CClkDateTimeViewContainer
+8 D _ZTV16CClkDateTimeView
+9 D _ZTV25CClkDateTimeViewContainer

@@ -120,72 +120,9 @@ void ide_choose_emulator(void)
     }
 }
 
-static void write_default_pkg(const char *pkg, const char *root)
-{
-    Buf b;
-    char part[1024];
-    buf_init(&b);
-    buf_put(&b, "&EN", 3);
-    buf_u8(&b, 10);
-    snprintf(part, sizeof(part), "#{\"%s\"},(%s),1,0,0", g_ide.proj.name, g_ide.proj.uid3);
-    buf_put(&b, part, strlen(part));
-    buf_u8(&b, 10);
-    buf_put(&b, "%{\"AcetyleneC\"}", 16);
-    buf_u8(&b, 10);
-    buf_put(&b, ":\"AcetyleneC\"", 14);
-    buf_u8(&b, 10);
-    snprintf(part, sizeof(part), "\"%s/build/%s.e32\"-\"!:", root, g_ide.proj.name);
-    buf_put(&b, part, strlen(part));
-    buf_put(&b, "\\sys\\bin\\", 9);
-    snprintf(part, sizeof(part), "%s.exe\"", g_ide.proj.name);
-    buf_put(&b, part, strlen(part));
-    buf_u8(&b, 10);
-    ac_write_file(pkg, b.data, b.len);
-    buf_free(&b);
-}
-
 void ide_package(void)
 {
-    char exe_dir[512];
-    char root[512];
-    char cmd[2048];
-    char pkg[768];
-    char out_sisx[768];
-    int i;
-    int code;
-
-    if (!g_ide.proj.project_path[0]) {
-        ide_set_status("package: open or create a project first");
-        return;
-    }
-    GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
-    for (i = (int)strlen(exe_dir); i > 0 && exe_dir[i] != 92 && exe_dir[i] != 47; i--)
-        exe_dir[i] = 0;
-    snprintf(root, sizeof(root), "%s/../..", exe_dir);
-    if (g_ide.proj.pkg[0]) {
-        if (g_ide.proj.pkg[1] == ':')
-            snprintf(pkg, sizeof(pkg), "%s", g_ide.proj.pkg);
-        else
-            snprintf(pkg, sizeof(pkg), "%s/%s", root, g_ide.proj.pkg);
-    } else {
-        snprintf(pkg, sizeof(pkg), "%s/build/%s.pkg", root, g_ide.proj.name);
-        write_default_pkg(pkg, root);
-    }
-    snprintf(out_sisx, sizeof(out_sisx), "%s/build/%s.sisx", root, g_ide.proj.name);
-    snprintf(cmd, sizeof(cmd), "\"%s/acetylene-sis.exe\" -pkg \"%s\" -o \"%s\" -sdk \"%s/sdk/targets/%s\"",
-             exe_dir, pkg, out_sisx, root, g_ide.proj.target);
-    buf_put(&g_ide.build_log, cmd, strlen(cmd));
-    buf_u8(&g_ide.build_log, 0x0a);
-    ide_set_status("Packaging...");
-    UpdateWindow(g_ide.hwnd);
-    code = run_capture(cmd, NULL, 0);
-    if (code != 0) {
-        add_msg("packaging failed (exit %d)", code);
-        ide_set_status("Package FAILED");
-        return;
-    }
-    snprintf(g_ide.last_sisx, sizeof(g_ide.last_sisx), "%s", out_sisx);
-    ide_set_status("package: %s", out_sisx);
+    ide_native_package(0);
 }
 
 void ide_run(void)
@@ -203,7 +140,14 @@ void ide_run(void)
     for (i = (int)strlen(exe_dir); i > 0 && exe_dir[i] != 92 && exe_dir[i] != 47; i--)
         exe_dir[i] = 0;
     snprintf(root, sizeof(root), "%s/../..", exe_dir);
-    snprintf(e32, sizeof(e32), "%s/build/%s.e32", root, g_ide.proj.name);
+    if (ide_target_is_legacy(g_ide.proj.target))
+        snprintf(e32, sizeof(e32), "%s/build/%s.app", root, g_ide.proj.name);
+    else {
+        char project[MAX_PATH];
+        snprintf(project,sizeof(project),"%s",g_ide.proj.project_path);
+        project[ac_basename(project)-project]=0;
+        snprintf(e32,sizeof(e32),"%sbuild/%s.e32",project,g_ide.proj.name);
+    }
 
     if (!g_ide.emu_path[0]) {
         ide_set_status("Run: no EKA emulator configured. Build > Set Emulator...");
@@ -245,56 +189,5 @@ void ide_run(void)
 
 void ide_sign(void)
 {
-    char exe_dir[512];
-    char root[512];
-    char cmd[2048];
-    int i;
-    int code;
-
-    if (!g_ide.sign_cert[0] || !g_ide.sign_key[0]) {
-        char mk[1024];
-        GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
-        for (i = (int)strlen(exe_dir); i > 0 && exe_dir[i] != 92 && exe_dir[i] != 47; i--)
-            exe_dir[i] = 0;
-        snprintf(root, sizeof(root), "%s/../..", exe_dir);
-        snprintf(g_ide.sign_cert, sizeof(g_ide.sign_cert), "%s/build/dev.cer", root);
-        snprintf(g_ide.sign_key, sizeof(g_ide.sign_key), "%s/build/dev.key", root);
-        if (GetFileAttributesA(g_ide.sign_cert) == INVALID_FILE_ATTRIBUTES ||
-            GetFileAttributesA(g_ide.sign_key) == INVALID_FILE_ATTRIBUTES) {
-            snprintf(mk, sizeof(mk), "\"%s/acetylene-makekeys.exe\" -dsa -name \"AcetyleneC Dev\" \"%s\" \"%s\"",
-                     exe_dir, g_ide.sign_cert, g_ide.sign_key);
-            buf_put(&g_ide.build_log, mk, strlen(mk));
-            buf_u8(&g_ide.build_log, 0x0a);
-            if (run_capture(mk, NULL, 0) != 0) {
-                add_msg("dev certificate generation failed");
-                ide_set_status("Sign: certificate generation FAILED");
-                return;
-            }
-            ide_settings_save();
-        }
-    }
-    if (!g_ide.last_sisx[0] || GetFileAttributesA(g_ide.last_sisx) == INVALID_FILE_ATTRIBUTES) {
-        ide_package();
-        if (!g_ide.last_sisx[0])
-            return;
-    }
-    GetModuleFileNameA(NULL, exe_dir, sizeof(exe_dir));
-    for (i = (int)strlen(exe_dir); i > 0 && exe_dir[i] != 92 && exe_dir[i] != 47; i--)
-        exe_dir[i] = 0;
-    snprintf(root, sizeof(root), "%s/../..", exe_dir);
-    snprintf(cmd, sizeof(cmd),
-             "\"%s/acetylene-sis.exe\" -pkg \"%s/build/%s.pkg\" -o \"%s\" -sdk \"%s/sdk/targets/%s\" -sign \"%s\" \"%s\"",
-             exe_dir, root, g_ide.proj.name, g_ide.last_sisx, root, g_ide.proj.target,
-             g_ide.sign_cert, g_ide.sign_key);
-    buf_put(&g_ide.build_log, cmd, strlen(cmd));
-    buf_u8(&g_ide.build_log, 0x0a);
-    ide_set_status("Signing...");
-    UpdateWindow(g_ide.hwnd);
-    code = run_capture(cmd, NULL, 0);
-    if (code != 0) {
-        add_msg("signing failed (exit %d)", code);
-        ide_set_status("Sign FAILED");
-        return;
-    }
-    ide_set_status("signed: %s.signed.sisx", g_ide.last_sisx);
+    ide_native_package(1);
 }

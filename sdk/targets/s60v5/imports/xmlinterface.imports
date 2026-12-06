@@ -1,0 +1,15 @@
+XMLInterface{000a0000}[101f9750].dll
+1 F _ZN10RXMLReader10GetFeatureE11TXMLFeatureRi
+2 F _ZN10RXMLReader10SetFeatureE11TXMLFeaturei
+3 F _ZN10RXMLReader17SetContentHandlerEP18MXMLContentHandler
+4 F _ZN10RXMLReader17SetContentHandlerEP20MWBXMLContentHandler
+5 F _ZN10RXMLReader5CloseEv
+6 F _ZN10RXMLReader6ParseLER3RFsRK7TDesC16
+7 F _ZN10RXMLReader6ParseLER5RFile
+8 F _ZN10RXMLReader6ParseLERK6TDesC8
+9 F _ZN10RXMLReader7CreateLEv
+10 F _ZN10RXMLReader7DestroyEv
+11 F _ZTI12CXMLObserver
+12 F _ZTI14CXMLAttributes
+13 F _ZTV12CXMLObserver
+14 F _ZTV14CXMLAttributes

@@ -1,0 +1,7 @@
+CCon{000a0000}[101f6f47].dll
+1 F _ZN12TChineseDateC1Ev
+2 F _ZN12TChineseDateC2Ev
+3 F _ZN25CChineseCalendarConverter4NewLEv
+4 F _ZNK12TChineseDateeqERKS_
+5 F _ZTI29CChineseCalendarConverterImpl
+6 F _ZTV29CChineseCalendarConverterImpl

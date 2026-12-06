@@ -1,0 +1,9 @@
+libgmodule{00020067}[10281f3b].dll
+1 F g_module_build_path
+2 F g_module_close
+3 F g_module_error
+4 F g_module_make_resident
+5 F g_module_name
+6 F g_module_open
+7 F g_module_supported
+8 F g_module_symbol

@@ -1,0 +1,18 @@
+SourceDopplerEffect{000a0000}[10207b15].dll
+1 F _ZN14CSourceDoppler4NewLEP21CCustomCommandUtility
+2 F _ZN14CSourceDoppler4NewLER12CMMFDevSound
+3 F _ZN14CSourceDoppler4NewLER16MCustomInterface
+4 F _ZN14CSourceDoppler4NewLER20CMdaAudioInputStream
+5 F _ZN14CSourceDoppler4NewLER20CMdaAudioToneUtility
+6 F _ZN14CSourceDoppler4NewLER21CMdaAudioOutputStream
+7 F _ZN14CSourceDoppler4NewLER22CMdaAudioPlayerUtility
+8 F _ZN14CSourceDoppler4NewLER23CMdaAudioConvertUtility
+9 F _ZN14CSourceDoppler4NewLER24CMdaAudioRecorderUtilityi
+10 F _ZN14CSourceDopplerC2Ev
+11 F _ZN14CSourceDopplerD0Ev
+12 F _ZN14CSourceDopplerD1Ev
+13 F _ZN14CSourceDopplerD2Ev
+14 F _ZNK14CSourceDoppler3UidEv
+15 F _ZTI14CSourceDoppler
+16 F _ZTV14CSourceDoppler
+17 F _ZN14CSourceDoppler4NewLER18CMidiClientUtility

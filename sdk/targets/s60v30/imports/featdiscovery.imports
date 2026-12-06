@@ -1,0 +1,7 @@
+FeatDiscovery{000a0000}[10200c89].dll
+1 F _ZN17CFeatureDiscovery19IsFeatureSupportedLEi
+2 F _ZN17CFeatureDiscovery4NewLEv
+3 F _ZN17CFeatureDiscovery5NewLCEv
+4 F _ZNK17CFeatureDiscovery11IsSupportedEi
+5 D _ZTI17CFeatureDiscovery
+6 D _ZTV17CFeatureDiscovery

@@ -1,0 +1,27 @@
+Wutil{000a0000}[1000517c].dll
+1 F _ZN21CAttributeLookupTable4NewLEv
+2 F _ZN21CAttributeLookupTable5DebugENS_18TDebugSelectorTypeEPvS1_
+3 F _ZN21CAttributeLookupTable5ResetEv
+4 F _ZN21CAttributeLookupTable7Des2IDLERK7TDesC16
+5 F _ZN21CAttributeLookupTable9KeyExistsERK7TDesC16
+6 F _ZN21CAttributeLookupTableD0Ev
+7 F _ZN21CAttributeLookupTableD1Ev
+8 F _ZN21CAttributeLookupTableD2Ev
+9 F _ZN4CUrl13EscapeDecodeLERK7TDesC16
+10 F _ZN4CUrl13EscapeEncodeLERK7TDesC16i
+11 F _ZN4CUrl5Stub7Ev
+12 F _ZN4CUrl5Stub8Ev
+13 F _ZN4CUrl5Stub9Ev
+14 F _ZN4CUrl6Stub10Ev
+15 F _ZN4CUrl6Stub11Ev
+16 F _ZN4CUrl6Stub12Ev
+17 F _ZN4CUrl6Stub13Ev
+18 F _ZN4CUrl6Stub14Ev
+19 F _ZN4CUrl6Stub15Ev
+20 F _ZN4CUrl6Stub16Ev
+21 F _ZN4CUrl6Stub18Ev
+22 F _ZN4CUrl6Stub19Ev
+23 F _ZN4CUrl6Stub20Ev
+24 F _ZN4CUrl6Stub21Ev
+25 D _ZTI21CAttributeLookupTable
+26 D _ZTV21CAttributeLookupTable
